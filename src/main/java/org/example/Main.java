@@ -1,17 +1,17 @@
 package org.example;
 
+import java.awt.*;
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.util.*;
-
+import javax.swing.*;
 import org.jsoup.Jsoup;
 import org.jsoup.nodes.Document;
 import java.nio.file.Path;
 import java.nio.file.Files;
 
 import static java.rmi.server.LogStream.log;
-
 
 public class Main {
     public static class WikiPedia{
@@ -35,14 +35,35 @@ public class Main {
         }
     }
 
+// ===============================GUI========================================
+
+    public static class Swing {
+        public  Swing(ArrayList<WikiPedia> pages , HT documentfrequency){
+            JFrame frame = new JFrame("Similarity based web site Recommendation System");
+            frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+            frame.setSize(400, 400);
+            frame.setLocationRelativeTo(null);
+            JComboBox<String> pagesdropdown = new JComboBox<>(pages);
+
+//            label.setFont(new Font("Roboto", Font.BOLD, 18));
+//            label.setForeground(Color.WHITE);
+            frame.getContentPane().setBackground(new Color(0, 0, 0));
+//            frame.add(label);
+            frame.setVisible(true);
+        }
+    }
+// =================================GUI========================================
 
     public static void main(String[] args) {
+        StringBuilder Comparepages = new StringBuilder();
+
         File urls = new File("urls.txt");
 
-
         try(Scanner sc = new Scanner(urls)) {
+
             ArrayList<WikiPedia> pages = new ArrayList<>();
-            HT doocumentFrequency = new HT();
+            HT documentFrequency = new HT();
+
             for(int i = 0 ; sc.hasNextLine() ; i++){
                 String line = sc.nextLine();
                 Document docs = Jsoup.connect(line).get();
@@ -63,14 +84,12 @@ public class Main {
                 WikiPedia w = new WikiPedia(line, title, ht);
                 pages.add(w);
 
-                System.out.println("Page : "+ pages.size()+ "--> "+docs.title()+ "\n-------------\n");
-
             }
 
 
             for (int s = 0 ; s < pages.size(); s++){
                 WikiPedia page = pages.get(s);
-                page.ht.addAllHash(doocumentFrequency);
+                page.ht.addAllHash(documentFrequency);
             }
 
             ArrayList<Similarity> similarities = new ArrayList<>();
@@ -78,24 +97,25 @@ public class Main {
             WikiPedia currentpage = pages.get(0);
 
             for (int x = 1; x < pages.size(); x++) {
+
                 WikiPedia otherpage = pages.get(x);
-
-                double score = currentpage.ht.compare(otherpage.ht, doocumentFrequency, pages.size() );
-
+                double score = currentpage.ht.compare(otherpage.ht, documentFrequency, pages.size() );
                 Similarity result = new Similarity(otherpage, score);
                 similarities.add(result);
-
-                System.out.println(
-                        currentpage.title + "\n" + otherpage.title + "\n" + "SIMILARITY ---> " + score
-                );
+                Comparepages.append(currentpage.title + "\n" + otherpage.title + "\n" + "SIMILARITY ---> " + score);
+//                System.out.println(
+//                        currentpage.title + "\n" + otherpage.title + "\n" + "SIMILARITY ---> " + score
+//                );
             }
             similarities.sort((a, b) -> Double.compare(b.similarity, a.similarity));
 
             System.out.println("\nRECOMMENDATIONS FOR: " + currentpage.title);
             for (int i = 0; i < similarities.size(); i++) {
                 Similarity result = similarities.get(i);
-                System.out.println( (i + 1) + ". " + result.wiki.title + " --> " + result.similarity);
+                Comparepages.append( "\n" + (i + 1) + ". " + result.wiki.title + " --> " + result.similarity);
+                //System.out.println( (i + 1) + ". " + result.wiki.title + " --> " + result.similarity);
             }
+            Swing sw = new Swing(Comparepages);
 
         } catch (IOException e) {
         e.printStackTrace();

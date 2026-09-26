@@ -16,9 +16,9 @@ class HT implements java.io.Serializable {
             count = 1;
         }
     }
-
     Node[] table = new Node[8]; // always a power of 2
     int size = 0;
+
     boolean contains(Object key) {
         int h = key.hashCode();
         int i = h & (table.length - 1);
@@ -29,23 +29,31 @@ class HT implements java.io.Serializable {
         return false;
     }
 
+
+//==========================================================================================================================
+
+
+//    INVERSE DOCUMENT FREQUENCY ->  (total number of documents / the number of documents containing that word ), and then taking the logarithm of that quotient
+
     double idf(String word, HT documentFrequency, int totalPages) {
-        int df = documentFrequency.getCount(word);
+
+        int df = documentFrequency.getCount(word); // documentfrequency has all the word counted once per page , coz addallhash nodes to nodes
 
         if (df == 0) {
             return 0;
         }
-
         double ratio = (double) totalPages / df;
 
         return Math.log(ratio);
     }
 
     double compare(HT b , HT documentFrequency , int totalpages) {
+
         double numerator = 0;
         double sumsquareA =0;
         double sumsquareB =0;
         double similarity ;
+
         for (int i = 0; i < this.table.length; i++) {
             for (Node e = this.table[i]; e != null; e = e.next) {
 
@@ -53,6 +61,7 @@ class HT implements java.io.Serializable {
 
                 int tfA = e.count;
                 int tfB = b.getCount(word);
+
                 double idf = idf(word, documentFrequency , totalpages);
 
                 double weightA = tfA * idf;
@@ -65,19 +74,29 @@ class HT implements java.io.Serializable {
         //for denominator
         for (int x = 0 ; x < b.table.length; x++){
             for (Node e = b.table[x]; e != null; e = e.next) {
+
                 int tfB = e.count;
+
                 double idf = idf((String) e.key , documentFrequency , totalpages);
+
                 double weightB = tfB * idf;
+
                 sumsquareB += weightB * weightB;
             }
         }
         if (sumsquareA == 0 || sumsquareB == 0) {
             return 0;
         }
+
         similarity = numerator/ Math.sqrt(sumsquareA * sumsquareB);
 
         return similarity;
     }
+
+//==========================================================================================================================
+
+
+
 
     void add(Object key) {
         int h = key.hashCode();
@@ -149,6 +168,7 @@ class HT implements java.io.Serializable {
         }
         table = newTable;
     }
+
     void remove(Object key) {
         int h = key.hashCode();
         int i = h & (table.length - 1);
@@ -165,6 +185,7 @@ class HT implements java.io.Serializable {
             e = e.next;
         }
     }
+
     void printAll() {
         for (int i = 0; i < table.length; ++i)
             for (Node e = table[i]; e != null; e = e.next)
