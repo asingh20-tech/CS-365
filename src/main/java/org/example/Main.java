@@ -41,6 +41,7 @@ public class Main {
         ArrayList<Similarity> similarities = new ArrayList<>();
 
         for (int j = 0; j < pages.size(); j++) {
+
             if (pages.get(j) == currentpage){
                 continue;
             }
@@ -127,8 +128,6 @@ public class Main {
                 String [] words = cleaned.toLowerCase().split("\\s+");
 
                 String title = docs.title().replaceAll("\\p{Punct}", "");
-                String [] titlewords = title.toLowerCase().split("\\s+");
-
 
 
                 HT ht = new HT();
@@ -142,7 +141,9 @@ public class Main {
                 WikiPedia page = pages.get(s);
                 page.ht.addAllHash(documentFrequency);
             }
+
             showGui(pages, documentFrequency);
+
         } catch (IOException e) {
         e.printStackTrace();
     }
