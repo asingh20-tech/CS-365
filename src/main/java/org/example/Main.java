@@ -4,6 +4,7 @@ import java.awt.*;
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.IOException;
+import java.sql.Array;
 import java.util.*;
 import javax.swing.*;
 import org.jsoup.Jsoup;
@@ -34,25 +35,39 @@ public class Main {
             similarity = s;
         }
     }
+// =================================GUI========================================
 
-// ===============================GUI========================================
+    public static void showGui( ArrayList<WikiPedia > pages , HT documentFrequency){
 
-    public static class Swing {
-        public  Swing(ArrayList<WikiPedia> pages , HT documentfrequency){
-            JFrame frame = new JFrame("Similarity based web site Recommendation System");
-            frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-            frame.setSize(400, 400);
-            frame.setLocationRelativeTo(null);
-            JComboBox<String> pagesdropdown = new JComboBox<>(pages);
+        JFrame frame = new JFrame("Similarity based web site Recommendation System");
+        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        frame.setSize(400, 400);
+        frame.setLocationRelativeTo(null);
+        String[] x = new String[pages.size()];
+
+        for(int i = 0 ; i < pages.size(); i++){
+            x[i] = pages.get(i).title;
+        }
+
+        JComboBox<String> pagesdropdown = new JComboBox<>(x);
+        frame.add(pagesdropdown);
+        int selectedIndex = pagesdropdown.getSelectedIndex();
+        String currentPage = pages.get(selectedIndex).title;
+        JButton button = new JButton();
+        button.addActionListener(e -> System.out.println(currentPage));
+
+//        button.
 
 //            label.setFont(new Font("Roboto", Font.BOLD, 18));
 //            label.setForeground(Color.WHITE);
-            frame.getContentPane().setBackground(new Color(0, 0, 0));
+//        frame.getContentPane().setBackground(new Color(0, 0, 0));
 //            frame.add(label);
-            frame.setVisible(true);
-        }
+//        frame.setVisible(true);
     }
+
 // =================================GUI========================================
+
+
 
     public static void main(String[] args) {
         StringBuilder Comparepages = new StringBuilder();
@@ -115,10 +130,12 @@ public class Main {
                 Comparepages.append( "\n" + (i + 1) + ". " + result.wiki.title + " --> " + result.similarity);
                 //System.out.println( (i + 1) + ". " + result.wiki.title + " --> " + result.similarity);
             }
-            Swing sw = new Swing(Comparepages);
+
 
         } catch (IOException e) {
         e.printStackTrace();
     }
+
 }
+
 }
