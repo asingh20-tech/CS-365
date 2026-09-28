@@ -40,7 +40,7 @@ public class Main {
         StringBuilder output = new StringBuilder();
         ArrayList<Similarity> similarities = new ArrayList<>();
 
-        for (int j = 1; j < pages.size(); j++) {
+        for (int j = 0; j < pages.size(); j++) {
             if (pages.get(j) == currentpage){
                 continue;
             }
@@ -49,7 +49,6 @@ public class Main {
             double score = currentpage.ht.compare(otherpage.ht, documentFrequency, pages.size() );
             Similarity result = new Similarity(otherpage, score);
             similarities.add(result);
-                  output.append(currentpage.title + "\n" + otherpage.title + "\n" + "SIMILARITY ---> " + score);
         }
         similarities.sort((a, b) -> Double.compare(b.similarity, a.similarity));
         output.append("\nRECOMMENDATIONS FOR: " + currentpage.title);
@@ -71,8 +70,10 @@ public class Main {
         frame.setLocationRelativeTo(null);
         frame.setLayout(new FlowLayout(FlowLayout.LEFT, 20, 10));
 
+
         JTextArea textArea = new JTextArea(5, 20);
         textArea.setEditable(false);
+        JScrollPane scrollPane = new JScrollPane(textArea);
 
         String[] x = new String[pages.size()];
         for(int i = 0 ; i < pages.size(); i++){
@@ -92,6 +93,7 @@ public class Main {
 
         frame.add(pagesdropdown);
         frame.add(button);
+        frame.add(scrollPane);
         frame.setVisible(true);
 
     }
