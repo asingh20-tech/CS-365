@@ -58,8 +58,20 @@ public class Main {
         JButton button = new JButton("Find Recommendations");
         button.setPreferredSize(new Dimension(190, 40));
         button.addActionListener(e ->  {int selectedIndex = pagesdropdown.getSelectedIndex();
-            WikiPedia currentPage = pages.get(selectedIndex);
-        System.out.println(currentPage.title);});
+            WikiPedia currentpage = pages.get(selectedIndex);
+            ArrayList<Similarity> similarities = new ArrayList<>();
+
+            for (int j = 1; j < pages.size(); j++) {
+
+                WikiPedia otherpage = pages.get(j);
+                double score = currentpage.ht.compare(otherpage.ht, documentFrequency, pages.size() );
+                Similarity result = new Similarity(otherpage, score);
+                similarities.add(result);
+                System.out.println(
+                        currentpage.title + "\n" + otherpage.title + "\n" + "SIMILARITY ---> " + score
+                );
+            }
+            similarities.sort((a, b) -> Double.compare(b.similarity, a.similarity));;});
 
         frame.add(pagesdropdown);
         frame.add(button);
