@@ -35,6 +35,24 @@ public class Main {
             similarity = s;
         }
     }
+
+    public static  void pageComparison(ArrayList<WikiPedia> pages , WikiPedia currentpage , HT documentFrequency){
+        ArrayList<Similarity> similarities = new ArrayList<>();
+
+        for (int j = 1; j < pages.size(); j++) {
+
+            WikiPedia otherpage = pages.get(j);
+            double score = currentpage.ht.compare(otherpage.ht, documentFrequency, pages.size() );
+            Similarity result = new Similarity(otherpage, score);
+            similarities.add(result);
+            System.out.println(
+                    currentpage.title + "\n" + otherpage.title + "\n" + "SIMILARITY ---> " + score
+            );
+        }
+        similarities.sort((a, b) -> Double.compare(b.similarity, a.similarity));
+    }
+
+
 // =================================GUI========================================
 
     public static void showGui( ArrayList<WikiPedia > pages , HT documentFrequency){
@@ -60,18 +78,7 @@ public class Main {
         button.addActionListener(e ->  {int selectedIndex = pagesdropdown.getSelectedIndex();
             WikiPedia currentpage = pages.get(selectedIndex);
             ArrayList<Similarity> similarities = new ArrayList<>();
-
-            for (int j = 1; j < pages.size(); j++) {
-
-                WikiPedia otherpage = pages.get(j);
-                double score = currentpage.ht.compare(otherpage.ht, documentFrequency, pages.size() );
-                Similarity result = new Similarity(otherpage, score);
-                similarities.add(result);
-                System.out.println(
-                        currentpage.title + "\n" + otherpage.title + "\n" + "SIMILARITY ---> " + score
-                );
-            }
-            similarities.sort((a, b) -> Double.compare(b.similarity, a.similarity));;});
+            pageComparison(pages, currentpage, documentFrequency);}
 
         frame.add(pagesdropdown);
         frame.add(button);
