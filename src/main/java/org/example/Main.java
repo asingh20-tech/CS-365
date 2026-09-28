@@ -87,9 +87,14 @@ public class Main {
 
         JButton button = new JButton("Find Recommendations");
         button.setPreferredSize(new Dimension(190, 40));
-        button.addActionListener(e ->  {int selectedIndex = pagesdropdown.getSelectedIndex();
+
+        button.addActionListener(e -> {
+            int selectedIndex = pagesdropdown.getSelectedIndex();
+
             WikiPedia currentpage = pages.get(selectedIndex);
-            textArea.setText(pageComparison(pages, currentpage, documentFrequency).toString());}
+
+            textArea.setText(pageComparison(pages, currentpage, documentFrequency).toString());
+        });
 
         frame.add(pagesdropdown);
         frame.add(button);
