@@ -43,26 +43,28 @@ public class Main {
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.setSize(400, 400);
         frame.setLocationRelativeTo(null);
+        frame.setLayout(new FlowLayout(FlowLayout.LEFT, 20, 10));
         String[] x = new String[pages.size()];
+
 
         for(int i = 0 ; i < pages.size(); i++){
             x[i] = pages.get(i).title;
         }
 
         JComboBox<String> pagesdropdown = new JComboBox<>(x);
+        pagesdropdown.setPreferredSize(new Dimension(250, 30));
+
+
+        JButton button = new JButton("Find Recommendations");
+        button.setPreferredSize(new Dimension(190, 40));
+        button.addActionListener(e ->  {int selectedIndex = pagesdropdown.getSelectedIndex();
+            WikiPedia currentPage = pages.get(selectedIndex);
+        System.out.println(currentPage.title);});
+
         frame.add(pagesdropdown);
-        int selectedIndex = pagesdropdown.getSelectedIndex();
-        String currentPage = pages.get(selectedIndex).title;
-        JButton button = new JButton();
-        button.addActionListener(e -> System.out.println(currentPage));
+        frame.add(button);
+        frame.setVisible(true);
 
-//        button.
-
-//            label.setFont(new Font("Roboto", Font.BOLD, 18));
-//            label.setForeground(Color.WHITE);
-//        frame.getContentPane().setBackground(new Color(0, 0, 0));
-//            frame.add(label);
-//        frame.setVisible(true);
     }
 
 // =================================GUI========================================
@@ -131,10 +133,11 @@ public class Main {
                 //System.out.println( (i + 1) + ". " + result.wiki.title + " --> " + result.similarity);
             }
 
-
+            showGui(pages, documentFrequency);
         } catch (IOException e) {
         e.printStackTrace();
     }
+
 
 }
 
