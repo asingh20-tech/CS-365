@@ -50,6 +50,11 @@ public class Main {
             );
         }
         similarities.sort((a, b) -> Double.compare(b.similarity, a.similarity));
+        System.out.println("\nRECOMMENDATIONS FOR: " + currentpage.title);
+        for (int i = 0; i < similarities.size(); i++) {
+            Similarity result = similarities.get(i);
+            System.out.println( (i + 1) + ". " + result.wiki.title + " --> " + result.similarity);
+        }
     }
 
 
@@ -128,29 +133,29 @@ public class Main {
                 page.ht.addAllHash(documentFrequency);
             }
 
-            ArrayList<Similarity> similarities = new ArrayList<>();
-
-            WikiPedia currentpage = pages.get(0);
-
-            for (int x = 1; x < pages.size(); x++) {
-
-                WikiPedia otherpage = pages.get(x);
-                double score = currentpage.ht.compare(otherpage.ht, documentFrequency, pages.size() );
-                Similarity result = new Similarity(otherpage, score);
-                similarities.add(result);
-                Comparepages.append(currentpage.title + "\n" + otherpage.title + "\n" + "SIMILARITY ---> " + score);
+//            ArrayList<Similarity> similarities = new ArrayList<>();
+//
+//            WikiPedia currentpage = pages.get(0);
+//
+//            for (int x = 1; x < pages.size(); x++) {
+//
+//                WikiPedia otherpage = pages.get(x);
+//                double score = currentpage.ht.compare(otherpage.ht, documentFrequency, pages.size() );
+//                Similarity result = new Similarity(otherpage, score);
+//                similarities.add(result);
+//                Comparepages.append(currentpage.title + "\n" + otherpage.title + "\n" + "SIMILARITY ---> " + score);
 //                System.out.println(
 //                        currentpage.title + "\n" + otherpage.title + "\n" + "SIMILARITY ---> " + score
-//                );
-            }
-            similarities.sort((a, b) -> Double.compare(b.similarity, a.similarity));
-
-            System.out.println("\nRECOMMENDATIONS FOR: " + currentpage.title);
-            for (int i = 0; i < similarities.size(); i++) {
-                Similarity result = similarities.get(i);
-                Comparepages.append( "\n" + (i + 1) + ". " + result.wiki.title + " --> " + result.similarity);
-                //System.out.println( (i + 1) + ". " + result.wiki.title + " --> " + result.similarity);
-            }
+//               );
+//            }
+//            similarities.sort((a, b) -> Double.compare(b.similarity, a.similarity));
+//
+//            System.out.println("\nRECOMMENDATIONS FOR: " + currentpage.title);
+//            for (int i = 0; i < similarities.size(); i++) {
+//                Similarity result = similarities.get(i);
+//                Comparepages.append( "\n" + (i + 1) + ". " + result.wiki.title + " --> " + result.similarity);
+//                //System.out.println( (i + 1) + ". " + result.wiki.title + " --> " + result.similarity);
+//            }
 
             showGui(pages, documentFrequency);
         } catch (IOException e) {
