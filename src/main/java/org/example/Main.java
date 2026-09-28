@@ -36,25 +36,28 @@ public class Main {
         }
     }
 
-    public static  void pageComparison(ArrayList<WikiPedia> pages , WikiPedia currentpage , HT documentFrequency){
+    public static StringBuilder pageComparison(ArrayList<WikiPedia> pages , WikiPedia currentpage , HT documentFrequency){
+        StringBuilder output = new StringBuilder();
         ArrayList<Similarity> similarities = new ArrayList<>();
 
         for (int j = 1; j < pages.size(); j++) {
+            if (pages.get(j) == currentpage){
+                continue;
+            }
 
             WikiPedia otherpage = pages.get(j);
             double score = currentpage.ht.compare(otherpage.ht, documentFrequency, pages.size() );
             Similarity result = new Similarity(otherpage, score);
             similarities.add(result);
-            System.out.println(
-                    currentpage.title + "\n" + otherpage.title + "\n" + "SIMILARITY ---> " + score
-            );
+                  output.append(currentpage.title + "\n" + otherpage.title + "\n" + "SIMILARITY ---> " + score);
         }
         similarities.sort((a, b) -> Double.compare(b.similarity, a.similarity));
-        System.out.println("\nRECOMMENDATIONS FOR: " + currentpage.title);
+        output.append("\nRECOMMENDATIONS FOR: " + currentpage.title);
         for (int i = 0; i < similarities.size(); i++) {
             Similarity result = similarities.get(i);
-            System.out.println( (i + 1) + ". " + result.wiki.title + " --> " + result.similarity);
+            output.append("\n"+ (i + 1) + ". " + result.wiki.title + " --> " + result.similarity);
         }
+        return  output;
     }
 
 
@@ -67,9 +70,11 @@ public class Main {
         frame.setSize(400, 400);
         frame.setLocationRelativeTo(null);
         frame.setLayout(new FlowLayout(FlowLayout.LEFT, 20, 10));
+
+        JTextArea textArea = new JTextArea(5, 20);
+        textArea.setEditable(false);
+
         String[] x = new String[pages.size()];
-
-
         for(int i = 0 ; i < pages.size(); i++){
             x[i] = pages.get(i).title;
         }
@@ -83,7 +88,7 @@ public class Main {
         button.addActionListener(e ->  {int selectedIndex = pagesdropdown.getSelectedIndex();
             WikiPedia currentpage = pages.get(selectedIndex);
             ArrayList<Similarity> similarities = new ArrayList<>();
-            pageComparison(pages, currentpage, documentFrequency);}
+            textArea.setText(pageComparison(pages, currentpage, documentFrequency).toString());}
 
         frame.add(pagesdropdown);
         frame.add(button);
