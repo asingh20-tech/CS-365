@@ -51,6 +51,7 @@ public class Main {
             similarities.add(result);
         }
         similarities.sort((a, b) -> Double.compare(b.similarity, a.similarity));
+
         output.append("\nRECOMMENDATIONS FOR: " + currentpage.title);
         for (int i = 0; i < similarities.size(); i++) {
             Similarity result = similarities.get(i);
@@ -88,7 +89,6 @@ public class Main {
         button.setPreferredSize(new Dimension(190, 40));
         button.addActionListener(e ->  {int selectedIndex = pagesdropdown.getSelectedIndex();
             WikiPedia currentpage = pages.get(selectedIndex);
-            ArrayList<Similarity> similarities = new ArrayList<>();
             textArea.setText(pageComparison(pages, currentpage, documentFrequency).toString());}
 
         frame.add(pagesdropdown);
@@ -133,37 +133,10 @@ public class Main {
                 pages.add(w);
 
             }
-
-
             for (int s = 0 ; s < pages.size(); s++){
                 WikiPedia page = pages.get(s);
                 page.ht.addAllHash(documentFrequency);
             }
-
-//            ArrayList<Similarity> similarities = new ArrayList<>();
-//
-//            WikiPedia currentpage = pages.get(0);
-//
-//            for (int x = 1; x < pages.size(); x++) {
-//
-//                WikiPedia otherpage = pages.get(x);
-//                double score = currentpage.ht.compare(otherpage.ht, documentFrequency, pages.size() );
-//                Similarity result = new Similarity(otherpage, score);
-//                similarities.add(result);
-//                Comparepages.append(currentpage.title + "\n" + otherpage.title + "\n" + "SIMILARITY ---> " + score);
-//                System.out.println(
-//                        currentpage.title + "\n" + otherpage.title + "\n" + "SIMILARITY ---> " + score
-//               );
-//            }
-//            similarities.sort((a, b) -> Double.compare(b.similarity, a.similarity));
-//
-//            System.out.println("\nRECOMMENDATIONS FOR: " + currentpage.title);
-//            for (int i = 0; i < similarities.size(); i++) {
-//                Similarity result = similarities.get(i);
-//                Comparepages.append( "\n" + (i + 1) + ". " + result.wiki.title + " --> " + result.similarity);
-//                //System.out.println( (i + 1) + ". " + result.wiki.title + " --> " + result.similarity);
-//            }
-
             showGui(pages, documentFrequency);
         } catch (IOException e) {
         e.printStackTrace();
