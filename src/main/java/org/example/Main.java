@@ -69,6 +69,8 @@ public class Main {
         JFrame frame = new JFrame("Similarity based web site Recommendation System");
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.setSize(400, 400);
+        frame.setBackground(Color.BLACK);
+        frame.setForeground(Color.white);
         frame.setLocationRelativeTo(null);
         frame.setLayout(new FlowLayout(FlowLayout.LEFT, 20, 10));
 
@@ -76,6 +78,7 @@ public class Main {
         JTextArea textArea = new JTextArea(5, 20);
         textArea.setEditable(false);
         JScrollPane scrollPane = new JScrollPane(textArea);
+        scrollPane.setPreferredSize(new Dimension(380, 200));
 
         String[] x = new String[pages.size()];
         for(int i = 0 ; i < pages.size(); i++){
@@ -88,6 +91,11 @@ public class Main {
 
         JButton button = new JButton("Find Recommendations");
         button.setPreferredSize(new Dimension(190, 40));
+        button.setBackground(Color.lightGray);
+        button.setBorder(BorderFactory.createLineBorder(Color.WHITE, 3));
+        button.setForeground(Color.WHITE);
+        button.setOpaque(true);
+        button.setBorderPainted(false);
 
         button.addActionListener(e -> {
             int selectedIndex = pagesdropdown.getSelectedIndex();
@@ -128,7 +136,6 @@ public class Main {
                 String [] words = cleaned.toLowerCase().split("\\s+");
 
                 String title = docs.title().replaceAll("\\p{Punct}", "");
-
 
                 HT ht = new HT();
                 ht.addAll(words);
