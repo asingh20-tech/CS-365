@@ -37,15 +37,6 @@ public class Loader {
                     WikiPedia w = new WikiPedia(line, title, ht);
                     pages.add(w);
 
-                    System.out.println("Total websites: " + pages.size());
-
-                    for (WikiPedia page : pages) {
-                        System.out.println("Website: " + page.title);
-                        System.out.println("Unique words: " + page.ht.size);
-                    }
-
-                    System.out.println("Document frequency unique words: "
-                            + documentFrequency.size);
                 }catch (HttpStatusException e) {
                     System.err.println("HTTP error fetching URL. Status: " + e.getStatusCode() + ", URL: " + e.getUrl());
                 } catch (IOException e) {
@@ -57,6 +48,15 @@ public class Loader {
                 WikiPedia page = pages.get(s);
                 page.ht.addAllHash(documentFrequency);
             }
+            System.out.println("Total websites: " + pages.size());
+
+            for (WikiPedia page : pages) {
+                System.out.println("Website: " + page.title);
+                System.out.println("Unique words: " + page.ht.size);
+            }
+
+            System.out.println("Document frequency unique words: "
+                    + documentFrequency.size);
         } catch (IOException e) {
             e.printStackTrace();
         }
