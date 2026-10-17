@@ -56,7 +56,7 @@ public class Main {
         output.append("\nRECOMMENDATIONS FOR: " + currentpage.title);
         for (int i = 0; i < similarities.size(); i++) {
             Similarity result = similarities.get(i);
-            output.append("\n"+ (i + 1) + ". " + result.wiki.title + " --> " + result.similarity);
+            output.append("\n"+ (i + 1) + ". " + result.wiki.title + " --> " + (result.similarity * 100) + "%");
         }
         return  output;
     }
@@ -95,7 +95,6 @@ public class Main {
         button.setBorder(BorderFactory.createLineBorder(Color.WHITE, 3));
         button.setForeground(Color.WHITE);
         button.setOpaque(true);
-        button.setBorderPainted(false);
 
         button.addActionListener(e -> {
             int selectedIndex = pagesdropdown.getSelectedIndex();
@@ -154,8 +153,5 @@ public class Main {
         } catch (IOException e) {
         e.printStackTrace();
     }
-
-
 }
-
 }

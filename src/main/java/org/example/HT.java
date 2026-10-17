@@ -87,9 +87,7 @@ class HT implements java.io.Serializable {
         if (sumsquareA == 0 || sumsquareB == 0) {
             return 0;
         }
-
         similarity = numerator/ Math.sqrt(sumsquareA * sumsquareB);
-
         return similarity;
     }
 
