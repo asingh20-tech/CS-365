@@ -13,6 +13,7 @@ dependencies {
     testImplementation(platform("org.junit:junit-bom:5.10.0"))
     testImplementation("org.junit.jupiter:junit-jupiter")
     implementation("org.jsoup:jsoup:1.22.2")
+    implementation("com.google.code.gson:gson:2.13.2")
 }
 
 tasks.test {

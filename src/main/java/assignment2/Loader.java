@@ -54,9 +54,10 @@ public class Loader {
                 System.out.println("Website: " + page.title);
                 System.out.println("Unique words: " + page.ht.size);
             }
-
             System.out.println("Document frequency unique words: "
                     + documentFrequency.size);
+            System.out.println("Algorithm document :" + documentFrequency.getCount("Algorithm"));
+
         } catch (IOException e) {
             e.printStackTrace();
         }
