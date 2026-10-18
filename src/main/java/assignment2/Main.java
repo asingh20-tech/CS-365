@@ -14,6 +14,7 @@ import org.jsoup.nodes.Document;
 import java.nio.file.Path;
 import java.nio.file.Files;
 import java.util.stream.Stream;
+import java.util.regex.Pattern;
 
 import static java.rmi.server.LogStream.log;
 
@@ -115,23 +116,23 @@ public class Main {
 
         try (Stream<Path> stream = Files.list(path)) {
 
-            long fileCount = stream.count();
 
             ArrayList<WikiPedia> pages = new ArrayList<>();
             HT documentFrequency = new HT();
 
-            for(int i = 0 ; i <= fileCount ; i++){
-                WikiPedia w = Storage.readObject(i);
-                if (w != null) {
-                    pages.add(w);
-                }else continue;
-            }
+            Pattern pattern = Pattern.compile("^site\\d+\\.ser$");
+
+            stream.filter(p -> pattern.matcher(p.getFileName().toString()).matches())
+                    .forEach(p -> {
+                        WikiPedia w = Storage.readObject(p);
+                        if (w != null) {
+                            pages.add(w);
+                        }
+                    });
             for (int s = 0 ; s < pages.size(); s++){
                 WikiPedia page = pages.get(s);
                 page.ht.addAllHash(documentFrequency);
             }
-
-
             showGui(pages, documentFrequency);
 
         } catch (IOException e) {

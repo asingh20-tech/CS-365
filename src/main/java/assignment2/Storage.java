@@ -1,5 +1,6 @@
 package assignment2;
 import java.io.*;
+import java.nio.file.Path;
 
 public class Storage {
 
@@ -19,18 +20,18 @@ public class Storage {
 
     }
 
-    public static WikiPedia readObject(int x) {
-        String filePath = String.format("data/sites/site%03d.ser", x);
+    public static WikiPedia readObject(Path path) {
+
         WikiPedia wiki = null;
 
-        try (FileInputStream fis = new FileInputStream(filePath);
+        try (FileInputStream fis = new FileInputStream(path.toFile());
              ObjectInputStream ois = new ObjectInputStream(fis)) {
             wiki = (WikiPedia) ois.readObject();
 
             System.out.println("Object has been successfully deserialized.");
 
         } catch (java.io.FileNotFoundException e) {
-            System.err.println("Error: The file " + filePath + " does not exist yet.");
+            System.err.println("Error: The file " + path.toFile() + " does not exist yet.");
 
         } catch (IOException | ClassNotFoundException e) {
             System.err.println("An error occurred during deserialization:");
