@@ -5,6 +5,7 @@ import java.awt.*;
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.IOException;
+import java.nio.file.Paths;
 import java.sql.Array;
 import java.util.*;
 import javax.swing.*;
@@ -12,6 +13,7 @@ import org.jsoup.Jsoup;
 import org.jsoup.nodes.Document;
 import java.nio.file.Path;
 import java.nio.file.Files;
+import java.util.stream.Stream;
 
 import static java.rmi.server.LogStream.log;
 
@@ -108,21 +110,21 @@ public class Main {
 
     public static void main(String[] args) {
         StringBuilder Comparepages = new StringBuilder();
-
+        Path path = Paths.get("data/sites");
         File urls = new File("urls.txt");
 
-        try(Scanner sc = new Scanner(urls)) {
+        try (Stream<Path> stream = Files.list(path)) {
+
+            long fileCount = stream.count();
 
             ArrayList<WikiPedia> pages = new ArrayList<>();
             HT documentFrequency = new HT();
 
-            for(int i = 0 ; sc.hasNextLine() ; i++){
-                if (Storage.readObject(i) != null) {
-                    WikiPedia w = Storage.readObject(i);
+            for(int i = 0 ; i <= fileCount ; i++){
+                WikiPedia w = Storage.readObject(i);
+                if (w != null) {
                     pages.add(w);
-                }
-                else
-                    continue;
+                }else continue;
             }
             for (int s = 0 ; s < pages.size(); s++){
                 WikiPedia page = pages.get(s);
@@ -133,7 +135,7 @@ public class Main {
             showGui(pages, documentFrequency);
 
         } catch (IOException e) {
-            e.printStackTrace();
+            System.err.println("Error reading directory: " + e.getMessage());
         }
     }
 }
