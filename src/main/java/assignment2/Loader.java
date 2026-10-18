@@ -39,7 +39,7 @@ public class Loader {
                     WikiPedia w = new WikiPedia(line, title, ht);
                     pages.add(w);
 
-                    Storage.writeJSON(w);
+                    Storage.writeJSON(w, pages.size());
 
                 }catch (HttpStatusException e) {
                     System.err.println("HTTP error fetching URL. Status: " + e.getStatusCode() + ", URL: " + e.getUrl());
@@ -58,6 +58,7 @@ public class Loader {
                 System.out.println("Website: " + page.title);
                 System.out.println("Unique words: " + page.ht.size);
             }
+
             System.out.println("Document frequency unique words: "
                     + documentFrequency.size);
             System.out.println("Algorithm document :" + documentFrequency.getCount("algorithm"));
