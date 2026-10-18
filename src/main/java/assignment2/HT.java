@@ -5,7 +5,8 @@ import java.util.*;
 import java.io.*;
 
 class HT implements java.io.Serializable {
-    static final class Node {
+    public class Node implements Serializable{
+        private static final long serialVersionUID = 1L; //A serialVersionUID is a unique version number that Java uses to verify that the class structure of a saved (serialized) object matches the class structure loaded during deserialization
         Object key;
         Node next;
         int count;
@@ -198,22 +199,6 @@ class HT implements java.io.Serializable {
         return map;
     }
 
-
-    private void writeObject(ObjectOutputStream s) throws Exception {
-        s.defaultWriteObject();
-        s.writeInt(size);
-        for (int i = 0; i < table.length; ++i) {
-            for (Node e = table[i]; e != null; e = e.next) {
-                s.writeObject(e.key);
-            }
-        }
-    }
-    private void readObject(ObjectInputStream s) throws Exception {
-        s.defaultReadObject();
-        int n = s.readInt();
-        for (int i = 0; i < n; ++i)
-            add(s.readObject());
-    }
 
 
 
