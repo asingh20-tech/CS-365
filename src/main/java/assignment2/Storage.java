@@ -21,7 +21,6 @@ public class Storage {
 
     public static WikiPedia readObject (int x) {
         String filePath = String.format("data/sites/site%03d.ser", x);
-
         WikiPedia wiki = null;
 
         try (FileInputStream fis = new FileInputStream(filePath);
