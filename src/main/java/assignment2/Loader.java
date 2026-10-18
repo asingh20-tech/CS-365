@@ -9,6 +9,8 @@ import org.jsoup.HttpStatusException;
 import java.util.ArrayList;
 import java.util.Scanner;
 
+import static assignment2.Storage.writeJSON;
+
 public class Loader {
     public static void main(String[] args) {
         File urls = new File("urls.txt");
@@ -37,6 +39,8 @@ public class Loader {
                     WikiPedia w = new WikiPedia(line, title, ht);
                     pages.add(w);
 
+                    Storage.writeJSON(w);
+
                 }catch (HttpStatusException e) {
                     System.err.println("HTTP error fetching URL. Status: " + e.getStatusCode() + ", URL: " + e.getUrl());
                 } catch (IOException e) {
@@ -56,8 +60,7 @@ public class Loader {
             }
             System.out.println("Document frequency unique words: "
                     + documentFrequency.size);
-            System.out.println("Algorithm document :" + documentFrequency.getCount("Algorithm"));
-            System.out.println(documentFrequency.getMap());
+            System.out.println("Algorithm document :" + documentFrequency.getCount("algorithm"));
 
         } catch (IOException e) {
             e.printStackTrace();
