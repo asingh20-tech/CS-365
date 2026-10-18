@@ -5,7 +5,8 @@ import java.util.*;
 import java.io.*;
 
 class HT implements java.io.Serializable {
-    public class Node implements Serializable{
+    private static final long serialVersionUID = 1L;
+    public static class Node implements Serializable{
         private static final long serialVersionUID = 1L; //A serialVersionUID is a unique version number that Java uses to verify that the class structure of a saved (serialized) object matches the class structure loaded during deserialization
         Object key;
         Node next;
