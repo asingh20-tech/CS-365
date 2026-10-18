@@ -189,6 +189,15 @@ class HT implements java.io.Serializable {
             for (Node e = table[i]; e != null; e = e.next)
                 System.out.println(e.key + "-->"+ e.count);
     }
+    Map getMap(){
+        Map<String, Integer> map = new  HashMap<>();
+        for (int i = 0; i < table.length; ++i)
+            for (Node e = table[i]; e != null; e = e.next){
+                   map.put(e.key.toString() , e.count);
+            }
+        return map;
+    }
+
 
     private void writeObject(ObjectOutputStream s) throws Exception {
         s.defaultWriteObject();
@@ -209,6 +218,8 @@ class HT implements java.io.Serializable {
 
 
 
+
+
     public static void main(String[] args) {
         HT ht = new HT();
         String[] words = {"cat", "dog", "cat", "bird", "cat", "dog"};
@@ -216,6 +227,7 @@ class HT implements java.io.Serializable {
         HT ht1 = new HT();
         ht.addAllHash(ht1);
         ht1.printAll();
+
 
 
     }
