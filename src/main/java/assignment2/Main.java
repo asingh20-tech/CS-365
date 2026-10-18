@@ -16,17 +16,7 @@ import java.nio.file.Files;
 import static java.rmi.server.LogStream.log;
 
 public class Main {
-    public static class WikiPedia{
-        String url;
-        String title;
-        HT ht;
 
-        public WikiPedia(String u , String t , HT h){
-            url = u;
-            title = t;
-            ht = h;
-        }
-    }
     public static class Similarity {
         WikiPedia wiki;
         double similarity;

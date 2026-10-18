@@ -1,61 +1,39 @@
 package assignment2;
-import com.google.gson.Gson;
-import com.google.gson.JsonElement;
-import com.google.gson.JsonObject;
-import com.google.gson.JsonParser;
-
-import java.io.BufferedReader;
-import java.io.FileReader;
-import java.io.FileWriter;
-import java.io.IOException;
-import java.util.ArrayList;
+import java.io.*;
 
 public class Storage {
 
-    public static void writeJSON(WikiPedia wiki , int x ) {
-            String filePath = String.format("data/sites/site%03d.json", x);
+    public  static  void writeObject(WikiPedia wiki , int x){
 
-            Gson gson = new Gson();
-            JsonObject json = new JsonObject();
+        String filePath = String.format("data/sites/site%03d.ser", x);
 
-            json.addProperty("url", wiki.url);
-            json.addProperty("title", wiki.title);
-            json.add("wordFrequencies", gson.toJsonTree(wiki.ht.getMap()));
+        try (FileOutputStream fos = new FileOutputStream(filePath);
+             ObjectOutputStream oos = new ObjectOutputStream(fos)) {
 
-            String jsonString = gson.toJson(json);
+                oos.writeObject(wiki);
+                System.out.println("Object has been successfully serialized.");
 
-            try (FileWriter writer = new FileWriter(filePath)) {
-                writer.write(jsonString);
-                System.out.println("Successfully wrote to the file.");
-            } catch (IOException e) {
-                System.out.println("An error occurred while writing the file.");
-                e.printStackTrace();
-            }
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
 
     }
-//    public static WikiPedia readJSON(int x){
-//        String filePath = String.format("data/sites/site%03d.json", x);
-//
-//        StringBuilder jsonString = new StringBuilder();
-//        try (BufferedReader br = new BufferedReader(new FileReader(filePath))) {
-//            String line;
-//
-//            while ((line = br.readLine()) != null) {
-//                jsonString.append(line);
-//            }
-//        } catch (IOException e) {
 
-//            System.err.println("An error occurred while reading the file: " + e.getMessage());
-//        }
-//
-//        JsonElement jsonElement = JsonParser.parseString(jsonString.toString());
-//        JsonObject jsonObject = jsonElement.getAsJsonObject();
-//
-//        String url = jsonObject.get("url").getAsString();
-//        String title = jsonObject.get("title").getAsString();
-//        JsonObject frequencies = jsonObject.getAsJsonObject("wordFrequencies");
-//
-//
-//        return  WikiPedia(url , title , frequencies);
-//    }
+    public static WikiPedia readObject (int x) {
+        String filePath = String.format("data/sites/site%03d.ser", x);
+
+        WikiPedia wiki = null;
+
+        try (FileInputStream fis = new FileInputStream(filePath);
+             ObjectInputStream ois = new ObjectInputStream(fis)) {
+                wiki = (WikiPedia) ois.readObject();
+
+                System.out.println("Object has been successfully deserialized.");
+
+        } catch (IOException | ClassNotFoundException e) {
+            e.printStackTrace();
+        }
+        return wiki;
+    }
+
 }

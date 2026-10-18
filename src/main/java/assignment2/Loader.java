@@ -9,7 +9,7 @@ import org.jsoup.HttpStatusException;
 import java.util.ArrayList;
 import java.util.Scanner;
 
-import static assignment2.Storage.writeJSON;
+
 
 public class Loader {
     public static void main(String[] args) {
@@ -39,7 +39,7 @@ public class Loader {
                     WikiPedia w = new WikiPedia(line, title, ht);
                     pages.add(w);
 
-                    Storage.writeJSON(w, pages.size());
+                    Storage.writeObject(w, i);
 
                 }catch (HttpStatusException e) {
                     System.err.println("HTTP error fetching URL. Status: " + e.getStatusCode() + ", URL: " + e.getUrl());
