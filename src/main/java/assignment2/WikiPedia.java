@@ -1,6 +1,9 @@
 package assignment2;
 
-public class WikiPedia {
+import java.io.Serializable;
+
+public class WikiPedia implements Serializable {
+    private static final long serialVersionUID = 1L;
 
         String url;
         String title;
