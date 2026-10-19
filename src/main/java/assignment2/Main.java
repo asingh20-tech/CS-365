@@ -112,7 +112,6 @@ public class Main {
     public static void main(String[] args) {
         StringBuilder Comparepages = new StringBuilder();
         Path path = Paths.get("data/sites");
-        File urls = new File("urls.txt");
 
         try (Stream<Path> stream = Files.list(path)) {
 
