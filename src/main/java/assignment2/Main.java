@@ -110,11 +110,9 @@ public class Main {
 
 
     public static void main(String[] args) {
-        StringBuilder Comparepages = new StringBuilder();
         Path path = Paths.get("data/sites");
 
         try (Stream<Path> stream = Files.list(path)) {
-
 
             ArrayList<WikiPedia> pages = new ArrayList<>();
             HT documentFrequency = new HT();
@@ -128,6 +126,7 @@ public class Main {
                             pages.add(w);
                         }
                     });
+
             for (int s = 0 ; s < pages.size(); s++){
                 WikiPedia page = pages.get(s);
                 page.ht.addAllHash(documentFrequency);

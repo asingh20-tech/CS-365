@@ -6,7 +6,8 @@ import java.util.Random;
 
 public class Clustering {
 
-    public static ArrayList<Cluster> selectingCluster(ArrayList<WikiPedia> pages , int k ){
+    public static ArrayList<Cluster> selectTopKCluster(ArrayList<WikiPedia> pages, int k) {
+
         ArrayList<Cluster> clusters = new ArrayList<>();
 
         if (k <= 0 || k > pages.size()) {
@@ -22,6 +23,17 @@ public class Clustering {
             clusters.add(cluster);
         }
         return clusters;
+    }
+
+    public static void comparePages(ArrayList<WikiPedia> pages, ArrayList<Cluster> clusters, HT documentFrequency) {
+        for (int j = 0; j < pages.size(); j++) {
+            for (int i = 0; i < clusters.size(); i++) {
+                pages.get(j).ht.compare(clusters.get(i).medoid.ht, documentFrequency, pages.size());
+
+            }
+
+
+        }
     }
 }
 
