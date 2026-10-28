@@ -27,8 +27,14 @@ public class Clustering {
 
     public static void comparePages(ArrayList<WikiPedia> pages, ArrayList<Cluster> clusters, HT documentFrequency) {
         for (int j = 0; j < pages.size(); j++) {
+            double highestScore = 0.0;
+            Cluster bestCluster = null;
             for (int i = 0; i < clusters.size(); i++) {
-                pages.get(j).ht.compare(clusters.get(i).medoid.ht, documentFrequency, pages.size());
+                double score = pages.get(j).ht.compare(clusters.get(i).medoid.ht, documentFrequency, pages.size());
+                if (score > highestScore){
+                    highestScore = score;
+                    bestCluster = clusters.get(i);
+                }
 
             }
 
