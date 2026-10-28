@@ -26,7 +26,7 @@ public class Clustering {
     }
 
     public static void comparePages(ArrayList<WikiPedia> pages, ArrayList<Cluster> clusters, HT documentFrequency) {
-        for (int s = 0 ; s < clusters.size() ; s ++){
+        for (int s = 0; s < clusters.size(); s++) {
             clusters.get(s).members.clear(); // clear the cluster before every iteration
         }
         for (int j = 0; j < pages.size(); j++) {
@@ -34,7 +34,7 @@ public class Clustering {
             Cluster bestCluster = null;
             for (int i = 0; i < clusters.size(); i++) {
                 double score = pages.get(j).ht.compare(clusters.get(i).medoid.ht, documentFrequency, pages.size());
-                if (score > highestScore){
+                if (score > highestScore) {
                     highestScore = score;
                     bestCluster = clusters.get(i);
                 }
@@ -51,14 +51,14 @@ public class Clustering {
             for (int j = 0; j < currentCluster.members.size(); j++) {
                 double totalSimilarity = 0.0;
                 for (int k = 0; k < currentCluster.members.size(); k++) {
-                    if ( j == k ){
+                    if (j == k) {
                         continue;
                     }
-                    double score = currentCluster.members.get(j).ht.compare(currentCluster.members.get(k).ht ,documentFrequency ,size);
+                    double score = currentCluster.members.get(j).ht.compare(currentCluster.members.get(k).ht, documentFrequency, size);
                     totalSimilarity += score;
                 }
-                if (highestSimilarity < totalSimilarity){
-                    highestSimilarity = totalSimilarity ;
+                if (highestSimilarity < totalSimilarity) {
+                    highestSimilarity = totalSimilarity;
                     bestMedoid = currentCluster.members.get(j);
                 }
             }
@@ -66,10 +66,29 @@ public class Clustering {
         }
     }
 
-    public static ArrayList<Cluster> clustering (ArrayList<WikiPedia>pages , HT documentFrequency, int k ){
-        ArrayList<Cluster> topK = selectTopKCluster(pages, k);
-        for (int i  = 0 ; i <= 100 ; i++)
-            comparePages(pages , topK , documentFrequency);
+    public static ArrayList<Cluster> clustering(ArrayList<WikiPedia> pages, HT documentFrequency, int k) {
+        ArrayList<Cluster> clusters = selectTopKCluster(pages, k);
+        for (int i = 0; i < 100; i++) {
+            boolean changed = false;
+            comparePages(pages, clusters, documentFrequency);
+            ArrayList<WikiPedia> oldMedoids = new ArrayList<>();
+            for (int j = 0; j < clusters.size(); j++) {
+                oldMedoids.add(clusters.get(j).medoid);
+            }
+            updateKmedoid(clusters, documentFrequency, pages.size());
+            for (int m = 0; m < clusters.size(); m++) {
+                if (oldMedoids.get(m) != clusters.get(m).medoid) {
+                    changed = true;
+                }
+            }
+            if (changed == true){
+                continue;
+            }
+            if (changed == false){
+                break;
+            }
+        }
+        comparePages(pages, clusters, documentFrequency);
+        return clusters;
     }
 }
-
