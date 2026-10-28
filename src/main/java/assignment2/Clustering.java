@@ -65,5 +65,11 @@ public class Clustering {
             currentCluster.medoid = bestMedoid;
         }
     }
+
+    public static ArrayList<Cluster> clustering (ArrayList<WikiPedia>pages , HT documentFrequency, int k ){
+        ArrayList<Cluster> topK = selectTopKCluster(pages, k);
+        for (int i  = 0 ; i <= 100 ; i++)
+            comparePages(pages , topK , documentFrequency);
+    }
 }
 
