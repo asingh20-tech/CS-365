@@ -49,13 +49,20 @@ public class Clustering {
             WikiPedia bestMedoid = clusters.get(i).medoid;
             double highestSimilarity = Double.NEGATIVE_INFINITY;
             for (int j = 0; j < currentCluster.members.size(); j++) {
+                double totalSimilarity = 0.0;
                 for (int k = 0; k < currentCluster.members.size(); k++) {
                     if ( j == k ){
                         continue;
                     }
-                    currentCluster.members.get(j).ht.compare(currentCluster.members.get(k) , documentFrequency)
+                    double score = currentCluster.members.get(j).ht.compare(currentCluster.members.get(k).ht ,documentFrequency ,size);
+                    totalSimilarity += score;
+                }
+                if (highestSimilarity < totalSimilarity){
+                    highestSimilarity = totalSimilarity ;
+                    bestMedoid = currentCluster.members.get(j);
                 }
             }
+            currentCluster.medoid = bestMedoid;
         }
     }
 }
