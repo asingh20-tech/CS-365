@@ -26,8 +26,11 @@ public class Clustering {
     }
 
     public static void comparePages(ArrayList<WikiPedia> pages, ArrayList<Cluster> clusters, HT documentFrequency) {
+        for (int s = 0 ; s < clusters.size() ; s ++){
+            clusters.get(s).members.clear(); // clear the cluster before every iteration
+        }
         for (int j = 0; j < pages.size(); j++) {
-            double highestScore = 0.0;
+            double highestScore = Double.NEGATIVE_INFINITY;
             Cluster bestCluster = null;
             for (int i = 0; i < clusters.size(); i++) {
                 double score = pages.get(j).ht.compare(clusters.get(i).medoid.ht, documentFrequency, pages.size());
@@ -35,10 +38,8 @@ public class Clustering {
                     highestScore = score;
                     bestCluster = clusters.get(i);
                 }
-
             }
-
-
+            bestCluster.members.add(pages.get(j));
         }
     }
 }
