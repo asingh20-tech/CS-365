@@ -42,5 +42,21 @@ public class Clustering {
             bestCluster.members.add(pages.get(j));
         }
     }
+
+    public static void updateKmedoid(ArrayList<Cluster> clusters, HT documentFrequency, int size) {
+        for (int i = 0; i < clusters.size(); i++) {
+            Cluster currentCluster = clusters.get(i);
+            WikiPedia bestMedoid = clusters.get(i).medoid;
+            double highestSimilarity = Double.NEGATIVE_INFINITY;
+            for (int j = 0; j < currentCluster.members.size(); j++) {
+                for (int k = 0; k < currentCluster.members.size(); k++) {
+                    if ( j == k ){
+                        continue;
+                    }
+                    currentCluster.members.get(j).ht.compare(currentCluster.members.get(k) , documentFrequency)
+                }
+            }
+        }
+    }
 }
 
