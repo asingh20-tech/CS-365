@@ -8,6 +8,7 @@ import java.io.IOException;
 import java.nio.file.Paths;
 import java.sql.Array;
 import java.util.*;
+import javax.print.DocFlavor;
 import javax.swing.*;
 import org.jsoup.Jsoup;
 import org.jsoup.nodes.Document;
@@ -62,7 +63,7 @@ public class Main {
 
         JFrame frame = new JFrame("Similarity based web site Recommendation System");
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        frame.setSize(400, 400);
+        frame.setSize(750, 650);
         frame.setBackground(Color.BLACK);
         frame.setForeground(Color.white);
         frame.setLocationRelativeTo(null);
@@ -72,7 +73,7 @@ public class Main {
         JTextArea textArea = new JTextArea(5, 20);
         textArea.setEditable(false);
         JScrollPane scrollPane = new JScrollPane(textArea);
-        scrollPane.setPreferredSize(new Dimension(380, 200));
+        scrollPane.setPreferredSize(new Dimension(700, 480));
 
         Integer[] numbers = {5,6,7,8,9,10};
 
@@ -89,9 +90,22 @@ public class Main {
         button.setOpaque(true);
 
         button.addActionListener(e -> {
-            int selectedIndex = clusterDropdown.getSelectedIndex();
+            int selectedIndex = (Integer)clusterDropdown.getSelectedItem();
             ArrayList<Cluster> output = Clustering.clustering(pages ,documentFrequency , selectedIndex);
-            textArea.setText().toString());
+            StringBuilder stringMedoid = new StringBuilder();
+            for (int i = 0 ; i < output.size() ; i++){
+                Cluster currentCluster = output.get(i);
+                stringMedoid.append("CLUSTER " + (currentCluster.number + 1) + "\n");
+                stringMedoid.append("Medoid: " + currentCluster.medoid.title + "\n");
+                stringMedoid.append("Total Members: " + currentCluster.members.size() + "\n\n");
+                for (int j = 0; j < currentCluster.members.size(); j++){
+                    WikiPedia member = currentCluster.members.get(j);
+                    stringMedoid.append((j + 1) + ". " + member.title + "\n");
+                }
+                stringMedoid.append("\n--------------------------------\n\n");
+            }
+            textArea.setText(stringMedoid.toString());
+            textArea.setCaretPosition(0);
         });
 
         frame.add(clusterDropdown);
@@ -127,7 +141,6 @@ public class Main {
                 WikiPedia page = pages.get(s);
                 page.ht.addAllHash(documentFrequency);
             }
-            Clustering.clustering(pages ,documentFrequency , 5);
             showGui(pages, documentFrequency);
 
         } catch (IOException e) {
