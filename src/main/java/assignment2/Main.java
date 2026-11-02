@@ -74,16 +74,14 @@ public class Main {
         JScrollPane scrollPane = new JScrollPane(textArea);
         scrollPane.setPreferredSize(new Dimension(380, 200));
 
-        String[] x = new String[pages.size()];
-        for(int i = 0 ; i < pages.size(); i++){
-            x[i] = pages.get(i).title;
-        }
-
-        JComboBox<String> pagesdropdown = new JComboBox<>(x);
-        pagesdropdown.setPreferredSize(new Dimension(250, 30));
+        Integer[] numbers = {5,6,7,8,9,10};
 
 
-        JButton button = new JButton("Find Recommendations");
+        JComboBox<Integer> clusterDropdown = new JComboBox<>(numbers);
+        clusterDropdown.setPreferredSize(new Dimension(250, 30));
+
+
+        JButton button = new JButton("Run Clustering");
         button.setPreferredSize(new Dimension(190, 40));
         button.setBackground(Color.lightGray);
         button.setBorder(BorderFactory.createLineBorder(Color.WHITE, 3));
@@ -91,14 +89,12 @@ public class Main {
         button.setOpaque(true);
 
         button.addActionListener(e -> {
-            int selectedIndex = pagesdropdown.getSelectedIndex();
-
-            WikiPedia currentpage = pages.get(selectedIndex);
-
-            textArea.setText(pageComparison(pages, currentpage, documentFrequency).toString());
+            int selectedIndex = clusterDropdown.getSelectedIndex();
+            ArrayList<Cluster> output = Clustering.clustering(pages ,documentFrequency , selectedIndex);
+            textArea.setText().toString());
         });
 
-        frame.add(pagesdropdown);
+        frame.add(clusterDropdown);
         frame.add(button);
         frame.add(scrollPane);
         frame.setVisible(true);
@@ -131,6 +127,7 @@ public class Main {
                 WikiPedia page = pages.get(s);
                 page.ht.addAllHash(documentFrequency);
             }
+            Clustering.clustering(pages ,documentFrequency , 5);
             showGui(pages, documentFrequency);
 
         } catch (IOException e) {
