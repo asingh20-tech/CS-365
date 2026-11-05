@@ -22,6 +22,7 @@ public class Loader {
 
             for(int i = 0 ; sc.hasNextLine() ; i++){
                 String line = sc.nextLine();
+                
 
                 try {
                     Document docs = Jsoup.connect(line).get();
@@ -41,6 +42,8 @@ public class Loader {
 
                     Storage.writeObject(w, i);
 
+
+
                 }catch (HttpStatusException e) {
                     System.err.println("HTTP error fetching URL. Status: " + e.getStatusCode() + ", URL: " + e.getUrl());
                 } catch (IOException e) {
@@ -52,15 +55,24 @@ public class Loader {
                 WikiPedia page = pages.get(s);
                 page.ht.addAllHash(documentFrequency);
             }
-            System.out.println("Total websites: " + pages.size());
 
-            for (WikiPedia page : pages) {
-                System.out.println("Website: " + page.title);
-                System.out.println("Unique words: " + page.ht.size);
+            for (int s = 5; s <= 10; s++) {
+                if (s > pages.size()) {
+                    break;
+                }
+                ArrayList<Cluster> clusters = Clustering.clustering(pages, documentFrequency, s);
+                Storage.writeCluster(clusters, s);
             }
 
-            System.out.println("Document frequency unique words: " + documentFrequency.size);
-            System.out.println("Algorithm document :" + documentFrequency.getCount("algorithm"));
+//            System.out.println("Total websites: " + pages.size());
+//
+//            for (WikiPedia page : pages) {
+//                System.out.println("Website: " + page.title);
+//                System.out.println("Unique words: " + page.ht.size);
+//            }
+//
+//            System.out.println("Document frequency unique words: " + documentFrequency.size);
+//            System.out.println("Algorithm document :" + documentFrequency.getCount("algorithm"));
 
         } catch (IOException e) {
             e.printStackTrace();
