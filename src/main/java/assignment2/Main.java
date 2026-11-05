@@ -75,11 +75,23 @@ public class Main {
         JScrollPane scrollPane = new JScrollPane(textArea);
         scrollPane.setPreferredSize(new Dimension(700, 480));
 
-        Integer[] numbers = {5,6,7,8,9,10};
+        // ================= K DROPDOWN =================
 
+        Integer[] numbers = {5, 6, 7, 8, 9, 10};
 
         JComboBox<Integer> clusterDropdown = new JComboBox<>(numbers);
         clusterDropdown.setPreferredSize(new Dimension(250, 30));
+
+        // ================= PAGE DROPDOWN =================
+
+        String[] pageTitles = new String[pages.size()];
+
+        for (int i = 0; i < pages.size(); i++) {
+            pageTitles[i] = pages.get(i).title;
+        }
+
+        JComboBox<String> pagesDropdown = new JComboBox<>(pageTitles);
+        pagesDropdown.setPreferredSize(new Dimension(350, 30));
 
 
         JButton button = new JButton("Run Clustering");
@@ -91,7 +103,12 @@ public class Main {
 
         button.addActionListener(e -> {
             int selectedIndex = (Integer)clusterDropdown.getSelectedItem();
-            ArrayList<Cluster> output = Clustering.clustering(pages ,documentFrequency , selectedIndex);
+
+            long start = System.currentTimeMillis();
+            ArrayList<Cluster> output = Storage.readCluster(selectedIndex);
+            long end = System.currentTimeMillis();
+            System.out.println("Loading took: " + (end - start) + " ms");
+
             StringBuilder stringMedoid = new StringBuilder();
             for (int i = 0 ; i < output.size() ; i++){
                 Cluster currentCluster = output.get(i);
