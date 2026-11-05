@@ -41,7 +41,7 @@ public class Main {
         similarities.sort((a, b) -> Double.compare(b.similarity, a.similarity));
 
         output.append("\nRECOMMENDATIONS FOR: " + currentpage.title);
-        for (int i = 0; i < similarities.size(); i++) {
+        for (int i = 0; i < Math.min(2,similarities.size()); i++) {
             Similarity result = similarities.get(i);
             output.append("\n"+ (i + 1) + ". " + result.wiki.title + " --> " + (result.similarity * 100) + "%");
         }
@@ -97,15 +97,34 @@ public class Main {
             int selectedIndex = (Integer)clusterDropdown.getSelectedItem();
 
             long start = System.currentTimeMillis();
+
             ArrayList<Cluster> output = Storage.readCluster(selectedIndex);
+
             long end = System.currentTimeMillis();
-            System.out.println("Loading took: " + (end - start) + " ms");
+            System.out.println("loading take: " + (end - start) + " ms");
 
             WikiPedia currentPage = pages.get(selectedIndex);
-            StringBuilder result = new StringBuilder();
-            result.append("Selected Page: ").append(currentPage.title).append("\n");
+            Cluster selectedCluster = null;
 
-            result.append("Number of Clusters: ").append(selectedIndex).append("\n\n");
+            for (int i = 0; i < output.size(); i++) {
+
+                Cluster cluster = output.get(i);
+
+                for (int j = 0; j < cluster.members.size(); j++) {
+
+                    WikiPedia member = cluster.members.get(j);
+
+                    if (member.url.equals(currentPage.url)) {
+                        selectedCluster = cluster;
+                        break;
+                    }
+                }
+                if (selectedCluster != null) {
+                    break;
+                }
+            }
+
+            StringBuilder result = new StringBuilder();
 
             result.append("================================\n");
             result.append("ALL CLUSTERS\n");
@@ -115,13 +134,29 @@ public class Main {
                 Cluster currentCluster = output.get(i);
                 result.append("CLUSTER " + (currentCluster.number + 1) + "\n");
                 result.append("Medoid: " + currentCluster.medoid.title + "\n");
-                result.append("Total Members: " + currentCluster.members.size() + "\n\n");
-                for (int j = 0; j < currentCluster.members.size(); j++){
-                    WikiPedia member = currentCluster.members.get(j);
-                    result.append((j + 1) + ". " + member.title + "\n");
-                }
+//                result.append("Total Members: " + currentCluster.members.size() + "\n\n");
+//                for (int j = 0; j < currentCluster.members.size(); j++){
+//                    WikiPedia member = currentCluster.members.get(j);
+//                    result.append((j + 1) + ". " + member.title + "\n");
+//                }
                 result.append("\n--------------------------------\n\n");
             }
+            result.append("Selected Page: ").append(currentPage.title).append("\n");
+
+            result.append("Belongs to Cluster : ").append(selectedCluster.number + 1).append("\n");
+
+            result.append("--> Medoid: ").append(selectedCluster.medoid.title).append("\n");
+
+            result.append("--> Total Members: ").append(selectedCluster.members.size()).append("\n");
+
+            result.append("\n------------------------------\n");
+            result.append("TOP 2 SIMILAR WIKIPEDIA PAGES\n");
+            result.append("------------------------------\n");
+
+            result.append(pageComparison(pages, currentPage, documentFrequency));
+
+
+
             textArea.setText(result.toString());
             textArea.setCaretPosition(0);
         });
