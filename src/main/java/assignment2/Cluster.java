@@ -1,8 +1,10 @@
 package assignment2;
 
+import java.io.Serializable;
 import java.util.ArrayList;
 
-public class Cluster {
+public class Cluster implements Serializable {
+    private static final long serialVersionUID = 1L;
     int number;
     WikiPedia medoid;
     ArrayList<WikiPedia> members = new ArrayList<>();
