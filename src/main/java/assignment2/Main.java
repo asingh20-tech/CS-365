@@ -2,22 +2,14 @@ package assignment2;
 
 
 import java.awt.*;
-import java.io.File;
-import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.nio.file.Paths;
-import java.sql.Array;
 import java.util.*;
-import javax.print.DocFlavor;
 import javax.swing.*;
-import org.jsoup.Jsoup;
-import org.jsoup.nodes.Document;
 import java.nio.file.Path;
 import java.nio.file.Files;
 import java.util.stream.Stream;
 import java.util.regex.Pattern;
-
-import static java.rmi.server.LogStream.log;
 
 public class Main {
 
@@ -109,23 +101,35 @@ public class Main {
             long end = System.currentTimeMillis();
             System.out.println("Loading took: " + (end - start) + " ms");
 
-            StringBuilder stringMedoid = new StringBuilder();
+            WikiPedia currentPage = pages.get(selectedIndex);
+            StringBuilder result = new StringBuilder();
+            result.append("Selected Page: ").append(currentPage.title).append("\n");
+
+            result.append("Number of Clusters: ").append(selectedIndex).append("\n\n");
+
+            result.append("================================\n");
+            result.append("ALL CLUSTERS\n");
+            result.append("================================\n\n");
+
             for (int i = 0 ; i < output.size() ; i++){
                 Cluster currentCluster = output.get(i);
-                stringMedoid.append("CLUSTER " + (currentCluster.number + 1) + "\n");
-                stringMedoid.append("Medoid: " + currentCluster.medoid.title + "\n");
-                stringMedoid.append("Total Members: " + currentCluster.members.size() + "\n\n");
+                result.append("CLUSTER " + (currentCluster.number + 1) + "\n");
+                result.append("Medoid: " + currentCluster.medoid.title + "\n");
+                result.append("Total Members: " + currentCluster.members.size() + "\n\n");
                 for (int j = 0; j < currentCluster.members.size(); j++){
                     WikiPedia member = currentCluster.members.get(j);
-                    stringMedoid.append((j + 1) + ". " + member.title + "\n");
+                    result.append((j + 1) + ". " + member.title + "\n");
                 }
-                stringMedoid.append("\n--------------------------------\n\n");
+                result.append("\n--------------------------------\n\n");
             }
-            textArea.setText(stringMedoid.toString());
+            textArea.setText(result.toString());
             textArea.setCaretPosition(0);
         });
 
+        frame.add(new JLabel("Select K:"));
         frame.add(clusterDropdown);
+        frame.add(new JLabel("Select Wikipedia Page:"));
+        frame.add(pagesDropdown);
         frame.add(button);
         frame.add(scrollPane);
         frame.setVisible(true);
