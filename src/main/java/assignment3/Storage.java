@@ -41,4 +41,21 @@ public class Storage {
 
         return pages;
     }
+
+    public  static  void writeDocumentFrequency(HT documentFrequency){
+
+        String filePath = "data/assignment3/documentFrequency.ser";
+
+        try (FileOutputStream fos = new FileOutputStream(filePath);
+             ObjectOutputStream oos = new ObjectOutputStream(fos)) {
+
+            oos.writeObject(documentFrequency);
+            System.out.println("Object has been successfully serialized.");
+
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+
+    }
+
 }
