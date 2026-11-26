@@ -7,7 +7,7 @@ import java.util.HashSet;
 public class Graph {
     HashMap<String, Node> nodes;
 
-    public Graph(ArrayList<WikiPedia> pages, HashMap<String, String> redirectUrl){
+    public Graph(ArrayList<WikiPedia> pages, HashMap<String, String> redirectUrl , HT documentFrequency){
         nodes = new HashMap<>();
         for (int i = 0 ; i < pages.size() ; i ++){
             Node node  = new Node(pages.get(i));
@@ -26,7 +26,7 @@ public class Graph {
                    if (connected.contains(dst)){
                        continue;
                    }
-                   Edge edge = new Edge(src , dst , 1.0);
+                   Edge edge = new Edge(src , dst , src.page.ht.compare(dst.page.ht , documentFrequency , pages.size()));
                    src.edges.add(edge);
                    connected.add(dst);
                 }
