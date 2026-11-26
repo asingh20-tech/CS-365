@@ -3,6 +3,7 @@ package assignment3;
 import java.io.*;
 import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.HashMap;
 
 public class Storage {
     public  static  void writePages(ArrayList<WikiPedia> pages){
@@ -78,6 +79,41 @@ public class Storage {
         }
 
         return documentFrequency;
+    }
+
+    public static void writeRedirectUrl(HashMap<String, String> redirectUrl){
+        String filePath = "data/assignment3/redirectUrl.ser";
+
+        try (FileOutputStream fos = new FileOutputStream(filePath);
+             ObjectOutputStream oos = new ObjectOutputStream(fos)) {
+
+            oos.writeObject(redirectUrl);
+            System.out.println("Object has been successfully serialized.");
+
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    public static HashMap<String, String> readRedirectUrl(){
+        HashMap<String,String> redirectUrl = new HashMap<>();
+        String filePath = "data/assignment3/documentFrequency.ser";
+
+        try (FileInputStream fis = new FileInputStream(filePath);
+             ObjectInputStream ois = new ObjectInputStream(fis)) {
+            redirectUrl = (HashMap<String, String>) ois.readObject();
+
+            System.out.println("Object has been successfully deserialized.");
+
+        } catch (java.io.FileNotFoundException e) {
+            System.err.println("Error: The file " + filePath + " does not exist yet.");
+
+        } catch (IOException | ClassNotFoundException e) {
+            System.err.println("An error occurred during deserialization:");
+            e.printStackTrace();
+        }
+
+        return redirectUrl;
     }
 
 
