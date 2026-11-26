@@ -17,6 +17,28 @@ public class Main {
             System.out.println("Titles-->  " + pages.get(1).title);
             System.out.println("Outgoing links-->  " + pages.get(1).outgoingLinks.size());
         }
+        Graph graph = new Graph(pages, redirectedURL);
+        System.out.println("Total websites --> " + pages.size());
+        System.out.println("Total graph nodes --> " + graph.nodes.size());
 
+        int totalEdges = 0;
+
+        for (Node node : graph.nodes.values()) {
+            totalEdges += node.edges.size();
+        }
+        System.out.println("Total graph edges --> " + totalEdges);
+
+        if (!pages.isEmpty()) {
+            Node src = graph.nodes.get(pages.get(0).url);
+
+            System.out.println("Source website --> " + src.page.title);
+            System.out.println("Original outgoing links --> " + src.page.outgoingLinks.size());
+            System.out.println("Actual graph edges --> " + src.edges.size());
+
+            System.out.println("\nDestination websites:");
+            for (Edge edge : src.edges) {
+                System.out.println(edge.dst.page.title + " | Weight: " + edge.weight);
+            }
+        }
     }
 }

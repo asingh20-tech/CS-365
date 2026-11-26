@@ -1,4 +1,36 @@
 package assignment3;
 
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+
 public class Graph {
+    HashMap<String, Node> nodes;
+
+    public Graph(ArrayList<WikiPedia> pages, HashMap<String, String> redirectUrl){
+        nodes = new HashMap<>();
+        for (int i = 0 ; i < pages.size() ; i ++){
+            Node node  = new Node(pages.get(i));
+            nodes.put(pages.get(i).url, node);
+        }
+        for (Node src : nodes.values()){
+            HashSet<Node> connected = new HashSet<>();
+
+           for (String link : src.page.outgoingLinks){
+               String url = redirectUrl.getOrDefault(link,link);
+               Node dst = nodes.get(url);
+               if (dst != null){
+                   if (src == dst ){
+                       continue;
+                   }
+                   if (connected.contains(dst)){
+                       continue;
+                   }
+                   Edge edge = new Edge(src , dst , 1.0);
+                   src.edges.add(edge);
+                   connected.add(dst);
+                }
+           }
+        }
+    }
 }
