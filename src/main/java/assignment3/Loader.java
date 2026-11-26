@@ -6,12 +6,15 @@ import org.jsoup.nodes.Document;
 import java.io.File;
 import java.io.IOException;
 import org.jsoup.HttpStatusException;
+
+import java.sql.SQLOutput;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.Scanner;
 import org.jsoup.nodes.Element;
 import org.jsoup.select.Elements;
 import java.util.ArrayDeque;
+import java.util.HashMap;
 
 
 
@@ -21,6 +24,8 @@ public class Loader {
         ArrayDeque<String> deq = new ArrayDeque<>();
         HashSet<String> visited = new HashSet<>();
         HashSet<String> downloadedUrls = new HashSet<>();
+        HashMap<String,String> redirectUrl = new HashMap<>();
+
 
         File urls = new File("roots.txt");
 
@@ -41,14 +46,19 @@ public class Loader {
             }
 
 
-             while( !deq.isEmpty() && (pages.size() < 20) ){
+             while( !deq.isEmpty() && (pages.size() < 50) ){
                  String line = deq.pollFirst();
                 try {
                     HashSet<String> outgoingLink = new HashSet<>();
-                    Document docs = Jsoup.connect(line).get();
+                    Thread.sleep(1000);
+
+
+                    Document docs = Jsoup.connect(line)
+                            .userAgent("CSC365-WikipediaGraphCrawler/1.0 (asingh20@oswego.edu)")
+                            .get();
 
                     String finalUrl = docs.location();
-
+                    redirectUrl.put(line, finalUrl);
                     if(downloadedUrls.contains(finalUrl)){
                         continue;
                     }
@@ -78,9 +88,6 @@ public class Loader {
                         }
                     }
 
-//                    System.out.println(outgoingLink);
-//                    System.out.println(outgoingLink.size());
-
                     String word = docs.body().text().replaceAll("\\p{Punct}", "");
                     String regex = "(?i)\\b(i|me|my|myself|we|our|ours|ourselves|you|your|he|him|his|himself|she|her|hers|herself|it|its|they|them|their|theirs|themselves|what|which|who|this|that|these|those|am|is|are|was|were|be|been|being|have|has|had|having|do|does|did|doing|a|an|the|and|but|if|or|because|as|until|while|of|at|by|for|with|about|against|between|into|through|during|before|after|above|below|to|from|up|down|in|out|on|off|over|under|again|further|then|once|here|there|when|where|why|how|all|any|both|each|few|more|most|other|some|such|no|nor|not|only|own|same|so|than|too|very|can|will|just)\\b";
                     String cleaned = word.replaceAll(regex, "");
@@ -106,29 +113,21 @@ public class Loader {
                         }
                     }
 
-//                    Storage.writeObject(w, i);
-
-
 
                 }catch (HttpStatusException e) {
                     System.err.println("HTTP error fetching URL. Status: " + e.getStatusCode() + ", URL: " + e.getUrl());
                 } catch (IOException e) {
                     System.err.println("Connection or network error: " + e.getMessage());
+                } catch (InterruptedException e) {
+                    throw new RuntimeException(e);
                 }
 
-            }
+             }
             for (int s = 0 ; s < pages.size(); s++){
                 WikiPedia page = pages.get(s);
                 page.ht.addAllHash(documentFrequency);
             }
 
-//            for (int s = 5; s <= 10; s++) {
-//                if (s > pages.size()) {
-//                    break;
-//                }
-//                ArrayList<Cluster> clusters = Clustering.clustering(pages, documentFrequency, s);
-//                Storage.writeCluster(clusters, s);
-//            }
 
             System.out.println("Total websites: " + pages.size());
 
@@ -141,9 +140,8 @@ public class Loader {
             System.out.println("Downloaded URLs: " + downloadedUrls.size());
             System.out.println("Visited URLs: " + visited.size());
             System.out.println("Deque size: " + deq.size());
+            System.out.println("redirectURL:" + redirectUrl.size());
 
-            System.out.println("Document frequency unique words: " + documentFrequency.size);
-            System.out.println("Algorithm document :" + documentFrequency.getCount("algorithm"));
 
         } catch (IOException e) {
             e.printStackTrace();
