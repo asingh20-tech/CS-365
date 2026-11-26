@@ -11,6 +11,8 @@ import java.util.HashSet;
 import java.util.Scanner;
 import org.jsoup.nodes.Element;
 import org.jsoup.select.Elements;
+import java.util.ArrayDeque;
+import java.util.Deque;
 
 
 
@@ -28,7 +30,7 @@ public class Loader {
 
 
                 try {
-                    HashSet set = new HashSet();
+                    HashSet<String> outgoingLink = new HashSet<>();
                     Document docs = Jsoup.connect(line).get();
 
                     Elements links = docs.select("p a[href]");
@@ -41,16 +43,23 @@ public class Loader {
                         String absoluteUrl = link.absUrl("href");
 
                         if (!href.startsWith("#")) {
+                            int slicedIndex = absoluteUrl.indexOf('#');
+                            if (slicedIndex != -1) {
+                                absoluteUrl = absoluteUrl.substring(0, slicedIndex);
+                            }
                             if (absoluteUrl.startsWith(prefix)) {
 
                                 String articlePath = absoluteUrl.substring(prefix.length());
 
-                                if (!articlePath.contains(":")) {
-                                    set.add(absoluteUrl);
+                                if (!articlePath.contains(":") && !articlePath.contains("?")) {
+                                    outgoingLink.add(absoluteUrl);
                                 }
                             }
                         }
                     }
+
+//                    System.out.println(outgoingLink);
+//                    System.out.println(outgoingLink.size());
 
                     String word = docs.body().text().replaceAll("\\p{Punct}", "");
                     String regex = "(?i)\\b(i|me|my|myself|we|our|ours|ourselves|you|your|he|him|his|himself|she|her|hers|herself|it|its|they|them|their|theirs|themselves|what|which|who|this|that|these|those|am|is|are|was|were|be|been|being|have|has|had|having|do|does|did|doing|a|an|the|and|but|if|or|because|as|until|while|of|at|by|for|with|about|against|between|into|through|during|before|after|above|below|to|from|up|down|in|out|on|off|over|under|again|further|then|once|here|there|when|where|why|how|all|any|both|each|few|more|most|other|some|such|no|nor|not|only|own|same|so|than|too|very|can|will|just)\\b";
@@ -62,7 +71,7 @@ public class Loader {
                     HT ht = new HT();
                     ht.addAll(words);
 
-                    WikiPedia w = new WikiPedia(line, title, ht);
+                    WikiPedia w = new WikiPedia(line, title, ht , outgoingLink);
                     pages.add(w);
 
 //                    Storage.writeObject(w, i);
@@ -94,6 +103,7 @@ public class Loader {
             for (WikiPedia page : pages) {
                 System.out.println("Website: " + page.title);
                 System.out.println("Unique words: " + page.ht.size);
+                System.out.println(page.outgoingLinks);
             }
 
             System.out.println("Document frequency unique words: " + documentFrequency.size);
