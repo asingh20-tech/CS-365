@@ -115,6 +115,10 @@ public class Loader {
 
 
                 }catch (HttpStatusException e) {
+                    if (e.getStatusCode() == 429) {
+                        System.err.println("Rate limited. Stopping crawler.");
+                        break;
+                    }
                     System.err.println("HTTP error fetching URL. Status: " + e.getStatusCode() + ", URL: " + e.getUrl());
                 } catch (IOException e) {
                     System.err.println("Connection or network error: " + e.getMessage());
