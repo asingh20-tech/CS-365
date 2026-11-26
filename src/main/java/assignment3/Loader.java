@@ -46,7 +46,7 @@ public class Loader {
             }
 
 
-             while( !deq.isEmpty() && (pages.size() < 50) ){
+             while( !deq.isEmpty() && (pages.size() < 400) ){
                  String line = deq.pollFirst();
                 try {
                     HashSet<String> outgoingLink = new HashSet<>();
