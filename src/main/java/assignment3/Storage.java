@@ -1,6 +1,7 @@
 package assignment3;
 
 import java.io.*;
+import java.nio.file.Path;
 import java.util.ArrayList;
 
 public class Storage {
@@ -18,5 +19,26 @@ public class Storage {
             e.printStackTrace();
         }
 
+    }
+    public static ArrayList<WikiPedia> readPages() {
+
+        ArrayList<WikiPedia> pages = new ArrayList<>();
+        String filePath = "data/assignment3/pages.ser";
+
+        try (FileInputStream fis = new FileInputStream(filePath);
+             ObjectInputStream ois = new ObjectInputStream(fis)) {
+            pages = (ArrayList<WikiPedia>) ois.readObject();
+
+            System.out.println("Object has been successfully deserialized.");
+
+        } catch (java.io.FileNotFoundException e) {
+            System.err.println("Error: The file " + filePath + " does not exist yet.");
+
+        } catch (IOException | ClassNotFoundException e) {
+            System.err.println("An error occurred during deserialization:");
+            e.printStackTrace();
+        }
+
+        return pages;
     }
 }
