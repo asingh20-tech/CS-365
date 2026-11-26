@@ -1,6 +1,8 @@
 package assignment3;
 
-public class Edge {
+public class Edge implements java.io.Serializable {
+    private static final long serialVersionUID = 1L;
+
     Node src;
     Node dst;
     double weight;

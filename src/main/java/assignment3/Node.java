@@ -3,7 +3,9 @@ package assignment3;
 
 import java.util.ArrayList;
 
-public class Node {
+public class Node implements java.io.Serializable{
+    private static final long serialVersionUID = 1L;
+
     WikiPedia page;
     ArrayList<Edge> edges;
 

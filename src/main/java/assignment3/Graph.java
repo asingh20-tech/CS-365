@@ -4,7 +4,9 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
 
-public class Graph {
+public class Graph implements java.io.Serializable{
+    private static final long serialVersionUID = 1L;
+
     HashMap<String, Node> nodes;
 
     public Graph(ArrayList<WikiPedia> pages, HashMap<String, String> redirectUrl , HT documentFrequency){
