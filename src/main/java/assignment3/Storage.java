@@ -58,4 +58,27 @@ public class Storage {
 
     }
 
+    public static HT readDocumentFrequency() {
+
+        HT documentFrequency = new HT();
+        String filePath = "data/assignment3/documentFrequency.ser";
+
+        try (FileInputStream fis = new FileInputStream(filePath);
+             ObjectInputStream ois = new ObjectInputStream(fis)) {
+            documentFrequency = (HT) ois.readObject();
+
+            System.out.println("Object has been successfully deserialized.");
+
+        } catch (java.io.FileNotFoundException e) {
+            System.err.println("Error: The file " + filePath + " does not exist yet.");
+
+        } catch (IOException | ClassNotFoundException e) {
+            System.err.println("An error occurred during deserialization:");
+            e.printStackTrace();
+        }
+
+        return documentFrequency;
+    }
+
+
 }
