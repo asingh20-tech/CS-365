@@ -20,6 +20,8 @@ public class Loader {
     public static void main(String[] args) {
         ArrayDeque<String> deq = new ArrayDeque<>();
         HashSet<String> visited = new HashSet<>();
+        HashSet<String> downloadedUrls = new HashSet<>();
+
         File urls = new File("roots.txt");
 
         try(Scanner sc = new Scanner(urls)) {
@@ -39,11 +41,17 @@ public class Loader {
             }
 
 
-             while(!deq.isEmpty()){
+             while( !deq.isEmpty() && (pages.size() < 20) ){
                  String line = deq.pollFirst();
                 try {
                     HashSet<String> outgoingLink = new HashSet<>();
                     Document docs = Jsoup.connect(line).get();
+
+                    String finalUrl = docs.location();
+
+                    if(downloadedUrls.contains(finalUrl)){
+                        continue;
+                    }
 
                     Elements links = docs.select("p a[href]");
                     String prefix = "https://en.wikipedia.org/wiki/";
@@ -83,8 +91,20 @@ public class Loader {
                     HT ht = new HT();
                     ht.addAll(words);
 
-                    WikiPedia w = new WikiPedia(line, title, ht , outgoingLink);
+                    WikiPedia w = new WikiPedia(finalUrl, title, ht, outgoingLink);
                     pages.add(w);
+                    downloadedUrls.add(finalUrl);
+                    visited.add(finalUrl);
+
+                    System.out.println("Downloaded: " + pages.size() + " - " + title);
+
+
+                    for (String url : outgoingLink){
+                        if(!visited.contains(url)){
+                            visited.add(url);
+                            deq.addLast(url);
+                        }
+                    }
 
 //                    Storage.writeObject(w, i);
 
@@ -114,9 +134,13 @@ public class Loader {
 
             for (WikiPedia page : pages) {
                 System.out.println("Website: " + page.title);
-                System.out.println("Unique words: " + page.ht.size);
-                System.out.println(page.outgoingLinks);
+                System.out.println("Outgoing links: " + page.outgoingLinks.size());
             }
+
+            System.out.println("Pages: " + pages.size());
+            System.out.println("Downloaded URLs: " + downloadedUrls.size());
+            System.out.println("Visited URLs: " + visited.size());
+            System.out.println("Deque size: " + deq.size());
 
             System.out.println("Document frequency unique words: " + documentFrequency.size);
             System.out.println("Algorithm document :" + documentFrequency.getCount("algorithm"));
