@@ -116,5 +116,42 @@ public class Storage {
         return redirectUrl;
     }
 
+    public static void writeGraph(Graph graph){
+        String filePath = "data/assignment3/graph.ser";
+
+        try (FileOutputStream fos = new FileOutputStream(filePath);
+             ObjectOutputStream oos = new ObjectOutputStream(fos)) {
+
+            oos.writeObject(graph);
+            System.out.println("Object has been successfully serialized.");
+
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    public static Graph readGraph() {
+        Graph graph = null;
+        String filePath = "data/assignment3/graph.ser";
+
+        try (FileInputStream fis = new FileInputStream(filePath);
+             ObjectInputStream ois = new ObjectInputStream(fis)) {
+
+            graph = (Graph) ois.readObject();
+
+            System.out.println("Graph has been successfully deserialized.");
+
+        } catch (FileNotFoundException e) {
+            System.err.println("Error: The file " + filePath
+                    + " does not exist yet.");
+
+        } catch (IOException | ClassNotFoundException e) {
+            System.err.println("An error occurred during deserialization:");
+            e.printStackTrace();
+        }
+
+        return graph;
+    }
+
 
 }

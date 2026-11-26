@@ -58,6 +58,17 @@ public class Loader {
                             .get();
 
                     String finalUrl = docs.location();
+
+                    Element canonical = docs.selectFirst("link[rel=canonical]"); // using the cononical to avoid the repeated urls
+
+                    if (canonical != null) {
+                        String canonicalUrl = canonical.absUrl("href");
+
+                        if (!canonicalUrl.isEmpty()) {
+                            finalUrl = canonicalUrl;
+                        }
+                    }
+
                     redirectUrl.put(line, finalUrl);
                     if(downloadedUrls.contains(finalUrl)){
                         continue;
