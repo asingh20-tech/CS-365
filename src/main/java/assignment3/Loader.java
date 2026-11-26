@@ -7,6 +7,7 @@ import java.io.File;
 import java.io.IOException;
 import org.jsoup.HttpStatusException;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.Scanner;
 import org.jsoup.nodes.Element;
 import org.jsoup.select.Elements;
@@ -27,10 +28,12 @@ public class Loader {
 
 
                 try {
+                    HashSet set = new HashSet();
                     Document docs = Jsoup.connect(line).get();
 
                     Elements links = docs.select("p a[href]");
                     String prefix = "https://en.wikipedia.org/wiki/";
+
 
                     for (Element link : links) {
 
@@ -43,7 +46,7 @@ public class Loader {
                                 String articlePath = absoluteUrl.substring(prefix.length());
 
                                 if (!articlePath.contains(":")) {
-                                    System.out.println(absoluteUrl);
+                                    set.add(absoluteUrl);
                                 }
                             }
                         }
