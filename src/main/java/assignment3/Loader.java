@@ -12,12 +12,14 @@ import java.util.Scanner;
 import org.jsoup.nodes.Element;
 import org.jsoup.select.Elements;
 import java.util.ArrayDeque;
-import java.util.Deque;
+
 
 
 
 public class Loader {
     public static void main(String[] args) {
+        ArrayDeque<String> deq = new ArrayDeque<>();
+        HashSet<String> visited = new HashSet<>();
         File urls = new File("roots.txt");
 
         try(Scanner sc = new Scanner(urls)) {
@@ -27,8 +29,18 @@ public class Loader {
 
             for(int i = 0 ; sc.hasNextLine() ; i++){
                 String line = sc.nextLine();
+                line = line.trim();
+                if(!line.isEmpty()){
+                    if(!visited.contains(line)){
+                        visited.add(line);
+                        deq.addLast(line);
+                    }
+                }
+            }
 
 
+             while(!deq.isEmpty()){
+                 String line = deq.pollFirst();
                 try {
                     HashSet<String> outgoingLink = new HashSet<>();
                     Document docs = Jsoup.connect(line).get();
