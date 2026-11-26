@@ -131,6 +131,9 @@ public class Loader {
                 WikiPedia page = pages.get(s);
                 page.ht.addAllHash(documentFrequency);
             }
+            Storage.writePages(pages);
+            Storage.writeDocumentFrequency(documentFrequency);
+            Storage.writeRedirectUrl(redirectUrl);
 
 
             System.out.println("Total websites: " + pages.size());

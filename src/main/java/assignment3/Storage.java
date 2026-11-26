@@ -97,7 +97,7 @@ public class Storage {
 
     public static HashMap<String, String> readRedirectUrl(){
         HashMap<String,String> redirectUrl = new HashMap<>();
-        String filePath = "data/assignment3/documentFrequency.ser";
+        String filePath = "data/assignment3/redirectUrl.ser";
 
         try (FileInputStream fis = new FileInputStream(filePath);
              ObjectInputStream ois = new ObjectInputStream(fis)) {
