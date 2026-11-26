@@ -17,7 +17,7 @@ public class Main {
             System.out.println("Titles-->  " + pages.get(1).title);
             System.out.println("Outgoing links-->  " + pages.get(1).outgoingLinks.size());
         }
-        Graph graph = new Graph(pages, redirectedURL);
+        Graph graph = new Graph(pages, redirectedURL , documentFrequency);
         System.out.println("Total websites --> " + pages.size());
         System.out.println("Total graph nodes --> " + graph.nodes.size());
 

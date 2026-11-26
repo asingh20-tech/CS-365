@@ -26,7 +26,8 @@ public class Graph {
                    if (connected.contains(dst)){
                        continue;
                    }
-                   Edge edge = new Edge(src , dst , src.page.ht.compare(dst.page.ht , documentFrequency , pages.size()));
+                   double weight = (1-src.page.ht.compare(dst.page.ht , documentFrequency , pages.size()));
+                   Edge edge = new Edge(src , dst , weight);
                    src.edges.add(edge);
                    connected.add(dst);
                 }
