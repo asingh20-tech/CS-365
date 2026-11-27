@@ -80,7 +80,8 @@ public class Graph implements java.io.Serializable{
                     if (w < d.best) {
                         d.parent = s;
                         d.best = w;
-
+                        QueueEntry dqe = new QueueEntry(d,d.best);
+                        pq.add(dqe);
                      }
                 }
             }
