@@ -176,6 +176,24 @@ public class Main {
         findShortestPathButton.setBorderPainted(false);
         findShortestPathButton.setCursor(new Cursor(Cursor.HAND_CURSOR));
 
+        JPanel buttonPanel = new JPanel(new FlowLayout(FlowLayout.CENTER));
+        buttonPanel.setBackground(backgroundColor);
+        buttonPanel.add(findShortestPathButton);
+
+        // ================= TEXT AREA =================
+
+        JTextArea textArea = new JTextArea();
+
+        textArea.setEditable(false);
+        textArea.setFont(new Font("Monospaced", Font.PLAIN, 14));
+        textArea.setBackground(Color.WHITE);
+        textArea.setForeground(headerColor);
+        textArea.setLineWrap(true);
+        textArea.setWrapStyleWord(true);
+
+        textArea.setBorder(BorderFactory.createEmptyBorder(15, 15, 15, 15));
+
+
 
         findShortestPathButton.addActionListener(e -> {
             int srcIndex = sourceDropdown.getSelectedIndex();
