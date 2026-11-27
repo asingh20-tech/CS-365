@@ -73,16 +73,15 @@ public class Graph implements java.io.Serializable{
             if (p.node == destination){
                 break;
             }
-            if (p.distance == p.node.best){
-                for (Edge e : p.node.edges) {
-                    Node s = e.src, d = e.dst;
-                    double w = s.best + e.weight; // was: w = e.weight;
-                    if (w < d.best) {
-                        d.parent = s;
-                        d.best = w;
-                        QueueEntry dqe = new QueueEntry(d,d.best);
-                        pq.add(dqe);
-                     }
+            for (Edge e : p.node.edges) {
+                Node s = e.src, d = e.dst;
+                double w = s.best + e.weight; // was: w = e.weight;
+                if (w < d.best) {
+                    d.parent = s;
+                    d.best = w;
+                    QueueEntry dqe = new QueueEntry(d,d.best);
+                    pq.add(dqe);
+
                 }
             }
         }
