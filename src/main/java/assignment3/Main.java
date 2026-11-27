@@ -69,6 +69,14 @@ public class Main {
     }
     public static void showGui(ArrayList<WikiPedia> pages , Graph graph){
 
+        // ================= COLORS =================
+
+        Color backgroundColor = new Color(240, 244, 248);
+        Color headerColor = new Color(23, 40, 62);
+        Color buttonColor = new Color(37, 99, 235);
+
+        // ================= FRAME =================
+
         JFrame frame = new JFrame("Wikipedia Shortest Path Finder");
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.setSize(750, 650);
@@ -134,11 +142,6 @@ public class Main {
         frame.add(destinationDropdown);
 
         frame.add(findShortestPathButton);
-        frame.add(scrollPane);
-        frame.setVisible(true);
-
-        frame.add(findShortestPathButton);
-
         frame.add(scrollPane);
         frame.setVisible(true);
 
