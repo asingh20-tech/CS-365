@@ -244,6 +244,10 @@ public class Main {
                 Node current = path.get(x);
                 result.append(x + 1).append(". ").append(current.page.title).append("\n");
                 result.append("   Cumulative distance: ").append(String.format("%.6f", current.best)).append("\n");
+                if (x < path.size() - 1) {
+                    result.append("   |\n");
+                    result.append("   V\n");
+                }
             }
             result.append("Total weighted distance: ").append(String.format("%.6f", destination.best)).append("\n");
             result.append("Number of websites in path: ").append(path.size()).append("\n");
@@ -254,6 +258,7 @@ public class Main {
 
             result.append(FindLinkTakenOrNot(path));
             textArea.setText(result.toString());
+            textArea.setCaretPosition(0);
 
         });
         // ================= CONTROL PANEL =================
@@ -292,7 +297,7 @@ public class Main {
 
     }
 
-    public static StringBuilder FindLinkTakenOrNot (ArrayList<Node> path){
+    public static String FindLinkTakenOrNot (ArrayList<Node> path){
         StringBuilder result = new StringBuilder();
 
         for (int j = 0; j < path.size() - 1; j++) {
@@ -308,25 +313,12 @@ public class Main {
             for (int t = 0; t < current.edges.size(); t++) {
                 Edge edge = current.edges.get(t);
                 if (edge.dst == currentNext) {
-                    result.append("|| LINK TAKEN ||").append(edge.dst.page.title).append(" | Weight: ").append(edge.weight).append("\n");
-                }
-            }
-
-
-
-
-
-            System.out.println("\nCurrent page title: " + current.page.title);
-
-            for (int t = 0; t < current.edges.size(); t++) {
-                Edge edge = current.edges.get(t);
-
-                if (edge.dst == currentNext) {
-                    System.out.println("Link taken: " + edge.dst.page.title + " | Weight: " + edge.weight);
+                    result.append(" ||  LINK TAKEN  || ").append(edge.dst.page.title).append(" | Weight: ").append(String.format("%.6f", edge.weight)).append("\n");
                 } else {
-                    System.out.println("Link not taken: " + edge.dst.page.title + " | Weight: " + edge.weight);
+                    result.append("|| LINK NOT TAKEN ||").append(edge.dst.page.title).append(" | Weight: ").append(String.format("%.6f", edge.weight)).append("\n");
                 }
-            }
         }
+    }
+        return result.toString();
     }
 }
