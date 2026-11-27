@@ -67,14 +67,21 @@ public class Graph implements java.io.Serializable{
         pq.add(r);
         QueueEntry p;
         while ( (p = pq.poll()) != null) {
-            for (Edge e : p.node.edges) {
-                Node s = e.src, d = e.dst;
-                double w = s.best + e.weight; // was: w = e.weight;
-                if (w < d.best) {
-                    d.parent = s;
-                    d.best = w;
+            if (p.distance > p.node.best){ // already got the best path
+                continue;
+            }
+            if (p.node == destination){
+                break;
+            }
+            if (p.distance == p.node.best){
+                for (Edge e : p.node.edges) {
+                    Node s = e.src, d = e.dst;
+                    double w = s.best + e.weight; // was: w = e.weight;
+                    if (w < d.best) {
+                        d.parent = s;
+                        d.best = w;
 
-
+                     }
                 }
             }
         }
