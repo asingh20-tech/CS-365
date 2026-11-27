@@ -1,8 +1,5 @@
 package assignment3;
 
-
-import assignment2.Cluster;
-
 import javax.swing.*;
 import java.awt.*;
 import java.util.ArrayList;
@@ -70,7 +67,7 @@ public class Main {
     }
     public static void showGui(ArrayList<WikiPedia> pages , Graph graph){
 
-        JFrame frame = new JFrame("Similarity based web site Recommendation System");
+        JFrame frame = new JFrame("Wikipedia Shortest Path Finder");
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.setSize(750, 650);
         frame.setBackground(Color.BLACK);
@@ -92,22 +89,28 @@ public class Main {
             pageTitles[i] = pages.get(i).title;
         }
 
-        JComboBox<String> pagesDropdown = new JComboBox<>(pageTitles);
-        pagesDropdown.setPreferredSize(new Dimension(350, 30));
+        JComboBox<String> sourceDropdown = new JComboBox<>(pageTitles);
+        JComboBox<String> destinationDropdown = new JComboBox<>(pageTitles);
+        sourceDropdown.setPreferredSize(new Dimension(350, 30));
+        destinationDropdown.setPreferredSize(new Dimension(350, 30));
 
 
-        JButton button = new JButton("Find Shortest Path");
-        button.setPreferredSize(new Dimension(190, 40));
-        button.setBackground(Color.lightGray);
-        button.setBorder(BorderFactory.createLineBorder(Color.BLACK, 3));
-        button.setForeground(Color.WHITE);
-        button.setOpaque(true);
+        JButton findShortestPathButton = new JButton("Find Shortest Path");
+        findShortestPathButton.setPreferredSize(new Dimension(190, 40));
+        findShortestPathButton.setBackground(Color.lightGray);
+        findShortestPathButton.setBorder(BorderFactory.createLineBorder(Color.BLACK, 3));
+        findShortestPathButton.setForeground(Color.WHITE);
+        findShortestPathButton.setOpaque(true);
 
-        button.addActionListener(e -> {
+        findShortestPathButton.addActionListener(e -> {
 
         });
+        JLabel labelsrc = new JLabel("Select Source Website", SwingConstants.CENTER);
+        frame.add(sourceDropdown);
+        JLabel labeldst = new JLabel("Select Destination Website", SwingConstants.CENTER);
+        frame.add(destinationDropdown);
 
-        frame.add(button);
+        frame.add(findShortestPathButton);
         frame.add(scrollPane);
         frame.setVisible(true);
 
