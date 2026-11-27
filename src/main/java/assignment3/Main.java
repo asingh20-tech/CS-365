@@ -215,10 +215,41 @@ public class Main {
             Node source = graph.nodes.get(srcUrl);
             Node destination = graph.nodes.get(dstUrl);
 
+            if (source == null || destination == null) {
+                textArea.setText("Unable to find the selected graph nodes.");
+                return;
+            }
+
             ArrayList <Node> path = graph.getShortestPath(source , destination);
+
             for (int x = 0 ; x < path.size() ; x ++){
                 System.out.print("Page Title " + path.get(x).page.title + "  Best : "+ path.get(x).best + "\n" + "| \n" + "V \n");
             }
+
+            // ================= DISPLAY RESULTS =================
+            StringBuilder result = new StringBuilder();
+
+            result.append("========================================\n");
+            result.append("         SHORTEST PATH RESULTS\n");
+            result.append("========================================\n\n");
+
+            result.append("Source: ").append(source.page.title).append("\n");
+            result.append("Destination: ").append(destination.page.title).append("\n\n");
+
+            result.append("----------------------------------------\n");
+            result.append("SHORTEST PATH\n");
+            result.append("----------------------------------------\n\n");
+
+            for (int x = 0; x < path.size(); x++) {
+
+                Node current = path.get(x);
+
+                result.append(x + 1).append(". ").append(current.page.title).append("\n");
+
+
+            }
+
+
 
         });
         JLabel numOfDisjointsets = new JLabel("Disjoint Sets: " + graph.countDisjointSets(), SwingConstants.CENTER);
