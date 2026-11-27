@@ -64,6 +64,8 @@ public class Main {
             System.out.print(path.get(x).page.title + "  Best  "+ path.get(x).best + "-->");
         }
 
+        showGui(pages , graph);
+
     }
     public static void showGui(ArrayList<WikiPedia> pages , Graph graph){
 
@@ -103,6 +105,19 @@ public class Main {
         findShortestPathButton.setOpaque(true);
 
         findShortestPathButton.addActionListener(e -> {
+            int srcIndex = sourceDropdown.getSelectedIndex();
+            int dstIndex = destinationDropdown.getSelectedIndex();
+
+            String srcUrl = pages.get(srcIndex).url;
+            String dstUrl = pages.get(dstIndex).url;
+
+            Node source = graph.nodes.get(srcUrl);
+            Node destination = graph.nodes.get(dstUrl);
+
+            ArrayList <Node> path = graph.getShortestPath(source , destination);
+            for (int x = 0 ; x < path.size() ; x ++){
+                System.out.print("Page Title " + path.get(x).page.title + "  Best : "+ path.get(x).best + "\n" + "| \n" + "V \n");
+            }
 
         });
         JLabel numOfDisjointsets = new JLabel("Disjoint Sets: " + graph.countDisjointSets(), SwingConstants.CENTER);
