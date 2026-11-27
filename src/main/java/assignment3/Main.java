@@ -79,7 +79,8 @@ public class Main {
 
         JFrame frame = new JFrame("Wikipedia Shortest Path Finder");
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        frame.setSize(750, 650);
+        frame.setSize(950, 800);
+        frame.setMinimumSize(new Dimension(750, 650));
         frame.setBackground(Color.BLACK);
         frame.setForeground(Color.white);
         frame.setLocationRelativeTo(null);
