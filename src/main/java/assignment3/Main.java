@@ -241,31 +241,52 @@ public class Main {
             result.append("----------------------------------------\n\n");
 
             for (int x = 0; x < path.size(); x++) {
-
                 Node current = path.get(x);
-
                 result.append(x + 1).append(". ").append(current.page.title).append("\n");
-
-
+                result.append("   Cumulative distance: ").append(String.format("%.6f", current.best)).append("\n");
             }
+            result.append("Total weighted distance: ").append(String.format("%.6f", destination.best)).append("\n");
+            result.append("Number of websites in path: ").append(path.size()).append("\n");
 
+            result.append("\n========================================\n");
+            result.append("       LINKS TAKEN AND NOT TAKEN\n");
+            result.append("========================================\n\n");
 
+            result.append(FindLinkTakenOrNot(path));
+            textArea.setText(result.toString());
 
         });
-        JLabel numOfDisjointsets = new JLabel("Disjoint Sets: " + graph.countDisjointSets(), SwingConstants.CENTER);
-        JLabel labelsrc = new JLabel("Select Source Website", SwingConstants.CENTER);
-        JLabel labeldst = new JLabel("Select Destination Website", SwingConstants.CENTER);
+        // ================= CONTROL PANEL =================
 
-        frame.add(destinationDropdown);
-        frame.add(numOfDisjointsets);
+        JPanel controlPanel = new JPanel();
 
-        frame.add(labelsrc);
-        frame.add(sourceDropdown);
+        controlPanel.setLayout(new BoxLayout(controlPanel, BoxLayout.Y_AXIS));
 
-        frame.add(labeldst);
-        frame.add(destinationDropdown);
+        controlPanel.setBackground(backgroundColor);
 
-        frame.add(findShortestPathButton);
+        controlPanel.setBorder(BorderFactory.createEmptyBorder(10, 20, 0, 20));
+
+        controlPanel.add(statisticsPanel);
+        controlPanel.add(Box.createVerticalStrut(15));
+        controlPanel.add(selectionPanel);
+        controlPanel.add(Box.createVerticalStrut(10));
+        controlPanel.add(buttonPanel);
+
+        // ================= MAIN PANEL =================
+        JPanel mainPanel = new JPanel(new BorderLayout(10, 10));
+
+        mainPanel.setBackground(backgroundColor);
+
+        mainPanel.setBorder(BorderFactory.createEmptyBorder(0, 10, 10, 10));
+
+        mainPanel.add(controlPanel, BorderLayout.NORTH);
+        mainPanel.add(scrollPane, BorderLayout.CENTER);
+
+
+        // ================= ADD COMPONENTS =================
+
+        frame.add(headerPanel, BorderLayout.NORTH);
+        frame.add(mainPanel, BorderLayout.CENTER);
 
         frame.setVisible(true);
 
