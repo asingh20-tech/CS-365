@@ -193,6 +193,8 @@ public class Main {
 
         textArea.setBorder(BorderFactory.createEmptyBorder(15, 15, 15, 15));
 
+        textArea.setText("Select a source and destination website.\n\n" + "Click Find Shortest Path to display the results.");
+
 
 
         findShortestPathButton.addActionListener(e -> {
@@ -225,7 +227,7 @@ public class Main {
         frame.add(destinationDropdown);
 
         frame.add(findShortestPathButton);
-        frame.add(scrollPane);
+
         frame.setVisible(true);
 
     }
