@@ -5,6 +5,7 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.PriorityQueue;
 import java.util.Comparator;
+import java.util.Collections;
 
 public class Graph implements java.io.Serializable{
     private static final long serialVersionUID = 1L;
@@ -90,11 +91,14 @@ public class Graph implements java.io.Serializable{
         ArrayList <Node> path = new ArrayList<>();
         buildShortestPathTree(root, destination);
         if (destination.best == Double.MAX_VALUE){
-            return path = null;
+            return path;
         }
         Node current = destination;
-
-
+        while (current != null) {
+            path.add(current);
+            current = current.parent;
+        }
+        Collections.reverse(path);
 
     return  path;
     }
