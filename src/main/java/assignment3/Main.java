@@ -76,6 +76,17 @@ public class Main {
         Color buttonColor = new Color(37, 99, 235);
 
         // ================= FRAME =================
+
+        JFrame frame = new JFrame("Wikipedia Shortest Path Finder");
+
+        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        frame.setSize(950, 800);
+        frame.setMinimumSize(new Dimension(750, 650));
+        frame.setLocationRelativeTo(null);
+        frame.setLayout(new BorderLayout(10, 10));
+        frame.getContentPane().setBackground(backgroundColor);
+
+        // ================= HEADER =================
         JPanel headerPanel = new JPanel();
         headerPanel.setLayout(new BoxLayout(headerPanel, BoxLayout.Y_AXIS));
         headerPanel.setBackground(headerColor);
@@ -93,7 +104,24 @@ public class Main {
         headerPanel.add(Box.createVerticalStrut(5));
         headerPanel.add(subtitleLabel);
 
-        // ================= HEADER =================
+        // ================= GRAPH STATISTICS =================
+
+        int totalEdges = 0;
+
+        for (Node node : graph.nodes.values()) {
+            totalEdges += node.edges.size();
+        }
+
+        int disjointSets = graph.countDisjointSets();
+
+        JPanel statisticsPanel = new JPanel(new GridLayout(1, 3, 10, 10));
+        statisticsPanel.setBackground(backgroundColor);
+
+        JLabel websitesLabel = new JLabel("Websites: " + graph.nodes.size(), SwingConstants.CENTER );
+        JLabel edgesLabel = new JLabel("Edges: " + totalEdges, SwingConstants.CENTER);
+
+
+
 
         JTextArea textArea = new JTextArea(5, 20);
         textArea.setEditable(false);
