@@ -123,13 +123,13 @@ public class Main {
 
         JLabel[] statisticsLabels = {websitesLabel, edgesLabel, disjointLabel};
 
-
-
-
-        JTextArea textArea = new JTextArea(5, 20);
-        textArea.setEditable(false);
-        JScrollPane scrollPane = new JScrollPane(textArea);
-        scrollPane.setPreferredSize(new Dimension(700, 480));
+        for (JLabel label : statisticsLabels) {
+            label.setFont(new Font("SansSerif", Font.BOLD, 16));
+            label.setOpaque(true);
+            label.setBackground(Color.WHITE);
+            label.setBorder(BorderFactory.createEmptyBorder(15, 10, 15, 10));
+            statisticsPanel.add(label);
+        }
 
         // ================= PAGE DROPDOWN =================
 
