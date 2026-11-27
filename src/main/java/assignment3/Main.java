@@ -55,5 +55,28 @@ public class Main {
                 System.out.println(edge.dst.page.title + " | Weight: " + edge.weight);
             }
         }
+        Node src = graph.nodes.get("https://en.wikipedia.org/wiki/Cloud_computing");
+        Node dst = graph.nodes.get("https://en.wikipedia.org/wiki/Astronomy");
+        ArrayList <Node> path = graph.getShortestPath(src , dst);
+        for (int x = 0 ; x < path.size() ; x ++){
+            System.out.print(path.get(x).page.title + "  Best  "+ path.get(x).best + "-->");
+        }
+
+        for (int j = 0; j < path.size() - 1; j++) {
+            Node current = path.get(j);
+            Node currentNext = path.get(j + 1);
+
+            System.out.println("\nCurrent page title: " + current.page.title);
+
+            for (int t = 0; t < current.edges.size(); t++) {
+                Edge edge = current.edges.get(t);
+
+                if (edge.dst == currentNext) {
+                    System.out.println("Link taken: " + edge.dst.page.title + " | Weight: " + edge.weight);
+                } else {
+                    System.out.println("Link not taken: " + edge.dst.page.title + " | Weight: " + edge.weight);
+                }
+            }
+        }
     }
 }
