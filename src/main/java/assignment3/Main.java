@@ -195,11 +195,19 @@ public class Main {
 
         textArea.setText("Select a source and destination website.\n\n" + "Click Find Shortest Path to display the results.");
 
+        JScrollPane scrollPane = new JScrollPane(textArea);
+        scrollPane.setBorder(BorderFactory.createTitledBorder("SHORTEST PATH RESULTS"));
 
+        // ================= ACTION LISTENER =================
 
         findShortestPathButton.addActionListener(e -> {
             int srcIndex = sourceDropdown.getSelectedIndex();
             int dstIndex = destinationDropdown.getSelectedIndex();
+
+            if (srcIndex == -1 || dstIndex == -1) {
+                textArea.setText("Please select both websites.");
+                return;
+            }
 
             String srcUrl = pages.get(srcIndex).url;
             String dstUrl = pages.get(dstIndex).url;
