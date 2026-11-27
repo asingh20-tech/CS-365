@@ -81,13 +81,17 @@ public class Main {
         headerPanel.setBackground(headerColor);
         headerPanel.setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
 
-        JFrame frame = new JFrame("Wikipedia Shortest Path Finder");
-        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        frame.setSize(950, 800);
-        frame.setMinimumSize(new Dimension(750, 650));
-        frame.setLocationRelativeTo(null);
-        frame.setLayout(new BorderLayout(10, 10));
-        frame.getContentPane().setBackground(backgroundColor);
+        JLabel titleLabel = new JLabel("Wikipedia Shortest Path Finder");
+        titleLabel.setFont(new Font("SansSerif", Font.BOLD, 25));
+        titleLabel.setForeground(Color.WHITE);
+
+        JLabel subtitleLabel = new JLabel("CSC 365 - Assignment 3");
+        subtitleLabel.setFont(new Font("SansSerif", Font.PLAIN, 14));
+        subtitleLabel.setForeground(Color.LIGHT_GRAY);
+
+        headerPanel.add(titleLabel);
+        headerPanel.add(Box.createVerticalStrut(5));
+        headerPanel.add(subtitleLabel);
 
         // ================= HEADER =================
 
