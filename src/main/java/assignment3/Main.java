@@ -15,10 +15,10 @@ public class Main {
         System.out.println("Total number of websites--> " + pages.size());
         System.out.println("Total unique words in document frequency--> " + documentFrequency.size);
         System.out.println("Total redirect map entries --> " + redirectedURL.size());
-        for (int i = 0 ; i < 2 ; i++){
-            System.out.println("Titles-->  " + pages.get(1).title);
-            System.out.println("Outgoing links-->  " + pages.get(1).outgoingLinks.size());
-        }
+//        for (int i = 0 ; i < 2 ; i++){
+//            System.out.println("Titles-->  " + pages.get(1).title);
+//            System.out.println("Outgoing links-->  " + pages.get(1).outgoingLinks.size());
+//        }
         Graph graph = Storage.readGraph();
 
         if (graph == null) {
@@ -62,6 +62,8 @@ public class Main {
             System.out.print(path.get(x).page.title + "  Best  "+ path.get(x).best + "-->");
         }
 
+    }
+    public static void FindLinkTakenOrNot (ArrayList<Node> path){
         for (int j = 0; j < path.size() - 1; j++) {
             Node current = path.get(j);
             Node currentNext = path.get(j + 1);
