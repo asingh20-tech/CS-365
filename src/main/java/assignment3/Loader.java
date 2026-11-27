@@ -46,11 +46,14 @@ public class Loader {
             }
 
 
-             while( !deq.isEmpty() && (pages.size() < 400) ){
+             while( !deq.isEmpty() && (pages.size() < 420) ){
                  String line = deq.pollFirst();
+                 if (downloadedUrls.contains(line)) {
+                     continue;
+                 }
                 try {
                     HashSet<String> outgoingLink = new HashSet<>();
-                    Thread.sleep(1000);
+                    Thread.sleep(2000);
 
 
                     Document docs = Jsoup.connect(line)
@@ -58,9 +61,8 @@ public class Loader {
                             .get();
 
                     String finalUrl = docs.location();
-
+//
                     Element canonical = docs.selectFirst("link[rel=canonical]"); // using the cononical to avoid the repeated urls
-
                     if (canonical != null) {
                         String canonicalUrl = canonical.absUrl("href");
 
@@ -68,6 +70,11 @@ public class Loader {
                             finalUrl = canonicalUrl;
                         }
                     }
+                    int fragmentIndex = finalUrl.indexOf('#');
+                    if (fragmentIndex != -1) {
+                        finalUrl = finalUrl.substring(0, fragmentIndex);
+                    }
+
 
                     redirectUrl.put(line, finalUrl);
                     if(downloadedUrls.contains(finalUrl)){
@@ -138,6 +145,12 @@ public class Loader {
                 }
 
              }
+
+            if (pages.size() < 400) {
+                System.err.println("Not enough websites collected. Saving cancelled.");
+                return;
+            }
+
             for (int s = 0 ; s < pages.size(); s++){
                 WikiPedia page = pages.get(s);
                 page.ht.addAllHash(documentFrequency);
@@ -145,6 +158,8 @@ public class Loader {
             Storage.writePages(pages);
             Storage.writeDocumentFrequency(documentFrequency);
             Storage.writeRedirectUrl(redirectUrl);
+            Graph graph = new Graph(pages, redirectUrl, documentFrequency);
+            Storage.writeGraph(graph);
 
 
             System.out.println("Total websites: " + pages.size());

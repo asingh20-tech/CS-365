@@ -3,6 +3,7 @@ package assignment3;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
 
 public class Main {
 
@@ -10,6 +11,7 @@ public class Main {
         ArrayList <WikiPedia> pages = Storage.readPages();
         HT documentFrequency = Storage.readDocumentFrequency();
         HashMap<String,String> redirectedURL = Storage.readRedirectUrl();
+
         System.out.println("Total number of websites--> " + pages.size());
         System.out.println("Total unique words in document frequency--> " + documentFrequency.size);
         System.out.println("Total redirect map entries --> " + redirectedURL.size());
@@ -17,11 +19,24 @@ public class Main {
             System.out.println("Titles-->  " + pages.get(1).title);
             System.out.println("Outgoing links-->  " + pages.get(1).outgoingLinks.size());
         }
-        Graph graph = new Graph(pages, redirectedURL , documentFrequency);
+        Graph graph = Storage.readGraph();
+
+        if (graph == null) {
+            System.out.println("Unable to load graph.");
+            return;
+        }
+
         System.out.println("Total websites --> " + pages.size());
         System.out.println("Total graph nodes --> " + graph.nodes.size());
 
         int totalEdges = 0;
+        HashSet<String> titles = new HashSet<>();
+
+        for (WikiPedia page : pages) {
+            if (!titles.add(page.title)) {
+                System.out.println(page.title + " | " + page.url);
+            }
+        }
 
         for (Node node : graph.nodes.values()) {
             totalEdges += node.edges.size();
