@@ -81,10 +81,9 @@ public class Main {
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.setSize(950, 800);
         frame.setMinimumSize(new Dimension(750, 650));
-        frame.setBackground(Color.BLACK);
-        frame.setForeground(Color.white);
         frame.setLocationRelativeTo(null);
-        frame.setLayout(new FlowLayout(FlowLayout.LEFT, 20, 10));
+        frame.setLayout(new BorderLayout(10, 10));
+        frame.getContentPane().setBackground(backgroundColor);
 
 
         JTextArea textArea = new JTextArea(5, 20);
