@@ -145,16 +145,36 @@ public class Main {
         sourceDropdown.setFont(new Font("SansSerif", Font.PLAIN, 14));
         destinationDropdown.setFont(new Font("SansSerif", Font.PLAIN, 14));
 
-        sourceDropdown.setPreferredSize(new Dimension(350, 30));
-        destinationDropdown.setPreferredSize(new Dimension(350, 30));
+        sourceDropdown.setPreferredSize(new Dimension(400, 35));
+        destinationDropdown.setPreferredSize(new Dimension(400, 35));
 
+        JLabel sourceLabel = new JLabel("Select Source Website:");
+        JLabel destinationLabel = new JLabel("Select Destination Website:");
+
+        sourceLabel.setFont(new Font("SansSerif", Font.BOLD, 14));
+        destinationLabel.setFont(new Font("SansSerif", Font.BOLD, 14));
+
+        // ================= SELECTION PANEL =================
+
+        JPanel selectionPanel = new JPanel(new GridLayout(2, 2, 10, 10));
+        selectionPanel.setBackground(backgroundColor);
+
+        selectionPanel.add(sourceLabel);
+        selectionPanel.add(sourceDropdown);
+
+        selectionPanel.add(destinationLabel);
+        selectionPanel.add(destinationDropdown);
+
+        // ================= BUTTON =================
 
         JButton findShortestPathButton = new JButton("Find Shortest Path");
-        findShortestPathButton.setPreferredSize(new Dimension(190, 40));
-        findShortestPathButton.setBackground(Color.lightGray);
-        findShortestPathButton.setBorder(BorderFactory.createLineBorder(Color.BLACK, 3));
+        findShortestPathButton.setPreferredSize(new Dimension(220, 40));
+        findShortestPathButton.setBackground(buttonColor);
         findShortestPathButton.setForeground(Color.WHITE);
+        findShortestPathButton.setFocusPainted(false);
         findShortestPathButton.setOpaque(true);
+        findShortestPathButton.setBorderPainted(false);
+
 
         findShortestPathButton.addActionListener(e -> {
             int srcIndex = sourceDropdown.getSelectedIndex();
