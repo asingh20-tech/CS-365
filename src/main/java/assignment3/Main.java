@@ -28,7 +28,7 @@ public class Main {
 
         System.out.println("Total websites --> " + pages.size());
         System.out.println("Total graph nodes --> " + graph.nodes.size());
-
+        System.out.println("Number of disjoint sets --> " + graph.countDisjointSets());
         int totalEdges = 0;
         HashSet<String> titles = new HashSet<>();
 

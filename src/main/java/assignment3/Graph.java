@@ -37,6 +37,20 @@ public class Graph implements java.io.Serializable{
         }
     }
     public int countDisjointSets() {
-
+        for (Node src : nodes.values()) {
+            src.initializeDisjointSet();
+        }
+        for (Node src : nodes.values()) {
+            for (Edge edge : src.edges) {
+                src.unionDisjointSets(edge.src, edge.dst);
+            }
+        }
+        int count = 0 ;
+        for (Node src : nodes.values()){
+            if (src.disjointSet == src){
+                count ++;
+            }
+        }
+        return count;
     }
 }
