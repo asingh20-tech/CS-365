@@ -53,4 +53,12 @@ public class Graph implements java.io.Serializable{
         }
         return count;
     }
+
+    public void buildShortestPathTree(Node root, Node destination) {
+        for (Node node : nodes.values()){
+            node.best = Double.MAX_VALUE;
+            node.parent = null;
+        }
+        root.best = 0.0;
+    }
 }

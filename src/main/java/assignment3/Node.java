@@ -10,6 +10,8 @@ public class Node implements java.io.Serializable{
     ArrayList<Edge> edges;
     Node disjointSet;
     int disjointSetSize;
+    Double best;
+    Node parent;
 
 
     public Node(WikiPedia p){
