@@ -76,6 +76,10 @@ public class Main {
         Color buttonColor = new Color(37, 99, 235);
 
         // ================= FRAME =================
+        JPanel headerPanel = new JPanel();
+        headerPanel.setLayout(new BoxLayout(headerPanel, BoxLayout.Y_AXIS));
+        headerPanel.setBackground(headerColor);
+        headerPanel.setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
 
         JFrame frame = new JFrame("Wikipedia Shortest Path Finder");
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -85,6 +89,7 @@ public class Main {
         frame.setLayout(new BorderLayout(10, 10));
         frame.getContentPane().setBackground(backgroundColor);
 
+        // ================= HEADER =================
 
         JTextArea textArea = new JTextArea(5, 20);
         textArea.setEditable(false);
