@@ -293,9 +293,16 @@ public class Main {
     }
 
     public static void FindLinkTakenOrNot (ArrayList<Node> path){
+        StringBuilder result = new StringBuilder();
+
         for (int j = 0; j < path.size() - 1; j++) {
             Node current = path.get(j);
             Node currentNext = path.get(j + 1);
+
+            result.append("STEP ").append(j + 1).append("\n");
+            result.append("Current website: ").append(current.page.title).append("\n");
+            result.append("Next website: ").append(currentNext.page.title).append("\n");
+
 
             System.out.println("\nCurrent page title: " + current.page.title);
 
