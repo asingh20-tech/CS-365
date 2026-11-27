@@ -88,8 +88,15 @@ public class Graph implements java.io.Serializable{
     }
     public ArrayList<Node> getShortestPath(Node root , Node destination){
         ArrayList <Node> path = new ArrayList<>();
+        buildShortestPathTree(root, destination);
+        if (destination.best == Double.MAX_VALUE){
+            return path = null;
+        }
+        Node current = destination;
 
 
+
+    return  path;
     }
 
     private static class QueueEntry {
