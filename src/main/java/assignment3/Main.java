@@ -1,6 +1,10 @@
 package assignment3;
 
 
+import assignment2.Cluster;
+
+import javax.swing.*;
+import java.awt.*;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -8,6 +12,7 @@ import java.util.HashSet;
 public class Main {
 
     public static void main(String[] args) {
+
         ArrayList <WikiPedia> pages = Storage.readPages();
         HT documentFrequency = Storage.readDocumentFrequency();
         HashMap<String,String> redirectedURL = Storage.readRedirectUrl();
@@ -63,6 +68,51 @@ public class Main {
         }
 
     }
+    public static void showGui(ArrayList<WikiPedia> pages , Graph graph){
+
+        JFrame frame = new JFrame("Similarity based web site Recommendation System");
+        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        frame.setSize(750, 650);
+        frame.setBackground(Color.BLACK);
+        frame.setForeground(Color.white);
+        frame.setLocationRelativeTo(null);
+        frame.setLayout(new FlowLayout(FlowLayout.LEFT, 20, 10));
+
+
+        JTextArea textArea = new JTextArea(5, 20);
+        textArea.setEditable(false);
+        JScrollPane scrollPane = new JScrollPane(textArea);
+        scrollPane.setPreferredSize(new Dimension(700, 480));
+
+        // ================= PAGE DROPDOWN =================
+
+        String[] pageTitles = new String[pages.size()];
+
+        for (int i = 0; i < pages.size(); i++) {
+            pageTitles[i] = pages.get(i).title;
+        }
+
+        JComboBox<String> pagesDropdown = new JComboBox<>(pageTitles);
+        pagesDropdown.setPreferredSize(new Dimension(350, 30));
+
+
+        JButton button = new JButton("Find Shortest Path");
+        button.setPreferredSize(new Dimension(190, 40));
+        button.setBackground(Color.lightGray);
+        button.setBorder(BorderFactory.createLineBorder(Color.BLACK, 3));
+        button.setForeground(Color.WHITE);
+        button.setOpaque(true);
+
+        button.addActionListener(e -> {
+
+        });
+
+        frame.add(button);
+        frame.add(scrollPane);
+        frame.setVisible(true);
+
+    }
+
     public static void FindLinkTakenOrNot (ArrayList<Node> path){
         for (int j = 0; j < path.size() - 1; j++) {
             Node current = path.get(j);
