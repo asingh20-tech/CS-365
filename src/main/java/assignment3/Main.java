@@ -292,7 +292,7 @@ public class Main {
 
     }
 
-    public static void FindLinkTakenOrNot (ArrayList<Node> path){
+    public static StringBuilder FindLinkTakenOrNot (ArrayList<Node> path){
         StringBuilder result = new StringBuilder();
 
         for (int j = 0; j < path.size() - 1; j++) {
@@ -302,6 +302,18 @@ public class Main {
             result.append("STEP ").append(j + 1).append("\n");
             result.append("Current website: ").append(current.page.title).append("\n");
             result.append("Next website: ").append(currentNext.page.title).append("\n");
+            result.append("Total available links: ").append(current.edges.size()).append("\n\n");
+
+            result.append("LINK TAKEN:\n");
+            for (int t = 0; t < current.edges.size(); t++) {
+                Edge edge = current.edges.get(t);
+                if (edge.dst == currentNext) {
+                    result.append("|| LINK TAKEN ||").append(edge.dst.page.title).append(" | Weight: ").append(edge.weight).append("\n");
+                }
+            }
+
+
+
 
 
             System.out.println("\nCurrent page title: " + current.page.title);
