@@ -105,6 +105,7 @@ public class Main {
         findShortestPathButton.addActionListener(e -> {
 
         });
+        JLabel numOfDisjointsets = new JLabel("Disjoint Sets: " + graph.countDisjointSets(), SwingConstants.CENTER);
         JLabel labelsrc = new JLabel("Select Source Website", SwingConstants.CENTER);
         frame.add(sourceDropdown);
         JLabel labeldst = new JLabel("Select Destination Website", SwingConstants.CENTER);
