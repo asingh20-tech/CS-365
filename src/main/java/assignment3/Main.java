@@ -141,6 +141,10 @@ public class Main {
 
         JComboBox<String> sourceDropdown = new JComboBox<>(pageTitles);
         JComboBox<String> destinationDropdown = new JComboBox<>(pageTitles);
+
+        sourceDropdown.setFont(new Font("SansSerif", Font.PLAIN, 14));
+        destinationDropdown.setFont(new Font("SansSerif", Font.PLAIN, 14));
+
         sourceDropdown.setPreferredSize(new Dimension(350, 30));
         destinationDropdown.setPreferredSize(new Dimension(350, 30));
 
