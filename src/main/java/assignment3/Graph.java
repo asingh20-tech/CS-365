@@ -65,7 +65,19 @@ public class Graph implements java.io.Serializable{
         root.best = 0.0;
         QueueEntry r = new QueueEntry(root , 0.0);
         pq.add(r);
+        QueueEntry p;
+        while ( (p = pq.poll()) != null) {
+            for (Edge e : p.node.edges) {
+                Node s = e.src, d = e.dst;
+                double w = s.best + e.weight; // was: w = e.weight;
+                if (w < d.best) {
+                    d.parent = s;
+                    d.best = w;
 
+
+                }
+            }
+        }
     }
 
     private static class QueueEntry {
