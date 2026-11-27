@@ -119,6 +119,9 @@ public class Main {
 
         JLabel websitesLabel = new JLabel("Websites: " + graph.nodes.size(), SwingConstants.CENTER );
         JLabel edgesLabel = new JLabel("Edges: " + totalEdges, SwingConstants.CENTER);
+        JLabel disjointLabel = new JLabel("Disjoint Sets: " + disjointSets, SwingConstants.CENTER);
+
+        JLabel[] statisticsLabels = {websitesLabel, edgesLabel, disjointLabel};
 
 
 
