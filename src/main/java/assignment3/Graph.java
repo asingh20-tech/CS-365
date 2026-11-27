@@ -3,6 +3,8 @@ package assignment3;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.PriorityQueue;
+import java.util.Comparator;
 
 public class Graph implements java.io.Serializable{
     private static final long serialVersionUID = 1L;
@@ -55,10 +57,24 @@ public class Graph implements java.io.Serializable{
     }
 
     public void buildShortestPathTree(Node root, Node destination) {
+        PriorityQueue<QueueEntry> pq = new PriorityQueue<>(Comparator.comparingDouble(i-> i.distance));
         for (Node node : nodes.values()){
             node.best = Double.MAX_VALUE;
             node.parent = null;
         }
         root.best = 0.0;
+        QueueEntry r = new QueueEntry(root , 0.0);
+        pq.add(r);
+
+    }
+
+    private static class QueueEntry {
+        final Node node;
+        final double distance;
+
+        public QueueEntry(Node node, double distance) {
+            this.node = node;
+            this.distance = distance;
+        }
     }
 }
