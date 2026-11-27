@@ -174,6 +174,7 @@ public class Main {
         findShortestPathButton.setFocusPainted(false);
         findShortestPathButton.setOpaque(true);
         findShortestPathButton.setBorderPainted(false);
+        findShortestPathButton.setCursor(new Cursor(Cursor.HAND_CURSOR));
 
 
         findShortestPathButton.addActionListener(e -> {
