@@ -107,11 +107,23 @@ public class Main {
         });
         JLabel numOfDisjointsets = new JLabel("Disjoint Sets: " + graph.countDisjointSets(), SwingConstants.CENTER);
         JLabel labelsrc = new JLabel("Select Source Website", SwingConstants.CENTER);
-        frame.add(sourceDropdown);
         JLabel labeldst = new JLabel("Select Destination Website", SwingConstants.CENTER);
+
+        frame.add(destinationDropdown);
+        frame.add(numOfDisjointsets);
+
+        frame.add(labelsrc);
+        frame.add(sourceDropdown);
+
+        frame.add(labeldst);
         frame.add(destinationDropdown);
 
         frame.add(findShortestPathButton);
+        frame.add(scrollPane);
+        frame.setVisible(true);
+
+        frame.add(findShortestPathButton);
+
         frame.add(scrollPane);
         frame.setVisible(true);
 
