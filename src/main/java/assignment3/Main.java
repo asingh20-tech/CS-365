@@ -64,19 +64,17 @@ public class Main {
             System.out.print(path.get(x).page.title + "  Best  "+ path.get(x).best + "-->");
         }
 
-        showGui(pages , graph);
+        showGui(pages, graph);
 
     }
     public static void showGui(ArrayList<WikiPedia> pages , Graph graph){
 
         // ================= COLORS =================
-
         Color backgroundColor = new Color(240, 244, 248);
         Color headerColor = new Color(23, 40, 62);
         Color buttonColor = new Color(37, 99, 235);
 
         // ================= FRAME =================
-
         JFrame frame = new JFrame("Wikipedia Shortest Path Finder");
 
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -174,7 +172,6 @@ public class Main {
         findShortestPathButton.setFocusPainted(false);
         findShortestPathButton.setOpaque(true);
         findShortestPathButton.setBorderPainted(false);
-        findShortestPathButton.setCursor(new Cursor(Cursor.HAND_CURSOR));
 
         JPanel buttonPanel = new JPanel(new FlowLayout(FlowLayout.CENTER));
         buttonPanel.setBackground(backgroundColor);

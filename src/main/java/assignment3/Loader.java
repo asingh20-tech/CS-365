@@ -56,9 +56,7 @@ public class Loader {
                     Thread.sleep(2000);
 
 
-                    Document docs = Jsoup.connect(line)
-                            .userAgent("CSC365-WikipediaGraphCrawler/1.0 (asingh20@oswego.edu)")
-                            .get();
+                    Document docs = Jsoup.connect(line).get();
 
                     String finalUrl = docs.location();
 //

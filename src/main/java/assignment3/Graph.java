@@ -10,14 +10,16 @@ import java.util.Collections;
 public class Graph implements java.io.Serializable{
     private static final long serialVersionUID = 1L;
 
-    HashMap<String, Node> nodes;
+    HashMap<String, Node> nodes; //url as key and Node
 
     public Graph(ArrayList<WikiPedia> pages, HashMap<String, String> redirectUrl , HT documentFrequency){
         nodes = new HashMap<>();
+
         for (int i = 0 ; i < pages.size() ; i ++){
             Node node  = new Node(pages.get(i));
             nodes.put(pages.get(i).url, node);
         }
+
         for (Node src : nodes.values()){
             HashSet<Node> connected = new HashSet<>();
 
@@ -39,6 +41,9 @@ public class Graph implements java.io.Serializable{
            }
         }
     }
+
+
+
     public int countDisjointSets() {
         for (Node src : nodes.values()) {
             src.initializeDisjointSet();
@@ -77,7 +82,7 @@ public class Graph implements java.io.Serializable{
             for (Edge e : p.node.edges) {
                 Node s = e.src, d = e.dst;
                 double w = s.best + e.weight; // was: w = e.weight;
-                if (w < d.best) {
+                if (w < d.best) { // Is this route cheaper than the old route to d?
                     d.parent = s;
                     d.best = w;
                     QueueEntry dqe = new QueueEntry(d,d.best);

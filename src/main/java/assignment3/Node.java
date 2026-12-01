@@ -17,7 +17,6 @@ public class Node implements java.io.Serializable{
     public Node(WikiPedia p){
         page = p;
         edges = new ArrayList<>();
-
     }
 
     void initializeDisjointSet() {
